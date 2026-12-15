@@ -107,47 +107,40 @@
     }
 
     /* --- TOP BANNER --- */
-    .top-banner {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      width: 100%;
-      min-height: 78px;
-      padding: 12px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: rgba(10, 10, 12, 0.55);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
+.top-banner {
+  min-height: 84px;
+  padding: 6px 28px 6px 8px; /* Tight left padding so the invisible box sits right before the edge */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      color: var(--text-white);
-      flex-shrink: 0;
-    }
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--text-white);
+  flex-shrink: 0;
+}
 
-    .brand-logo {
-      height: 40px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
+.logo-box {
+  width: 72px; /* Invisible box size */
+  height: 72px; /* Matches banner height minus tiny edge margin */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent; /* Invisible box */
+  flex-shrink: 0;
+}
 
-    .brand-title {
-      font-family: "Rostex", sans-serif;
-      font-size: clamp(1rem, 2vw, 1.5rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      line-height: 1;
-    }
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Fits 1024x1024 cleanly inside the invisible box */
+  display: block;
+}
 
     /* --- TOP-RIGHT CLICKABLE LIQUID GLASS BANNER SECTION --- */
     .nav-right-wrap {
