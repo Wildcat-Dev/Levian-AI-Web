@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEVIAN AI PLUS</title>
+  <style>
+    /* --- CUSTOM FONTS (Supports both .otf and .ttf automatically) --- */
+    @font-face {
+      font-family: "Rostex";
+      src: url("rostex.otf") format("opentype"),
+           url("rostex.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "InterphasesPro";
+      src: url("interphasespro.ttf") format("truetype"),
+           url("interphasespro.otf") format("opentype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Anurati";
+      src: url("anurati.otf") format("opentype"),
+           url("anurati.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    /* --- CODE 2 CONIC ANGLE PROPERTIES --- */
+    @property --angle-1 {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: -75deg;
+    }
+
+    @property --angle-2 {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: -45deg;
+    }
+
+    :root {
+      --anim--hover-time: 400ms;
+      --anim--hover-ease: cubic-bezier(0.25, 1, 0.5, 1);
+      --wog-spring: linear(
+        0 0%,
+        0.6091 3.69%,
+        1.0259 7.24%,
+        1.1733 9.05%,
+        1.283 10.92%,
+        1.3562 12.87%,
+        1.3948 14.95%,
+        1.4014 16.03%,
+        1.3999 17.16%,
+        1.3731 19.64%,
+        1.3202 22.27%,
+        1.1394 29.39%,
+        1.0582 33.17%,
+        0.9943 37.45%,
+        0.9734 39.64%,
+        0.9593 41.92%,
+        0.9505 45.08%,
+        0.9517 48.7%,
+        0.9924 63.02%,
+        1.0046 71.2%,
+        1.0061 78.24%,
+        1 100%
+      );
+      --text-white: #ffffff;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100vh;
+      width: 100%;
+      background-color: #000000;
+      color: var(--text-white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Subtle dotted grid backdrop */
+    .bg-grid-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* --- TOP BANNER --- */
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      min-height: 78px;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(10, 10, 12, 0.55);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-white);
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: "Rostex", sans-serif;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      line-height: 1;
+    }
+
+    /* --- TOP-RIGHT CLICKABLE LIQUID GLASS BANNER SECTION --- */
+    .nav-right-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-glass-trigger {
+      --border-width: clamp(1px, 0.08rem, 2px);
+      all: unset;
+      cursor: pointer;
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999vw;
+      font-family: "InterphasesPro", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: var(--text-white);
+      background: linear-gradient(
+        -75deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0.06)
+      );
+      box-shadow:
+        inset 0 0.12em 0.12em rgba(255, 255, 255, 0.12),
+        inset 0 -0.12em 0.15em rgba(255, 255, 255, 0.45),
+        0 6px 20px rgba(0, 0, 0, 0.65),
+        0 0 0.1em 0.18em inset rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all var(--anim--hover-time) var(--anim--hover-ease);
+      user-select: none;
+    }
+
+    .nav-glass-trigger::after {
+      content: "";
+      position: absolute;
+      inset: calc(0% - var(--border-width) / 2);
+      width: calc(100% + var(--border-width));
+      height: calc(100% + var(--border-width));
+      border-radius: 999vw;
+      padding: var(--border-width);
+      pointer-events: none;
+      background:
+        conic-gradient(
+          from var(--angle-1) at 50% 50%,
+          rgba(255, 255, 255, 0.75),
+          rgba(255, 255, 255, 0.08) 5% 40%,
+          rgba(255, 255, 255, 0.75) 50%,
+          rgba(255, 255, 255, 0.08) 60% 95%,
+          rgba(255, 255, 255, 0.75)
+        ),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.2));
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+      transition: all var(--anim--hover-time) var(--anim--hover-ease), --angle-1 500ms ease;
+    }
+
+    .nav-glass-trigger:hover {
+      --angle-1: -125deg;
+      transform: scale(0.985);
+    }
+
+    .nav-glass-trigger:active {
+      --angle-1: -75deg;
+      transform: scale(0.96);
+    }
+
+    .minimal-arrow {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .is-open .minimal-arrow,
+    .nav-glass-trigger[aria-expanded="true"] .minimal-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* --- MAIN CENTER SECTION --- */
+    .hero-stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px 140px;
+    }
+
+    .hero-title {
+      font-family: "Anurati", sans-serif;
+      font-size: clamp(1.65rem, 3.8vw, 3.4rem);
+      line-height: 1.38;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      max-width: 1060px;
+      margin-bottom: 52px;
+    }
+
+    /* --- LIQUID GLASS PILL BUTTON (Flat top & bottom, rounded sides via capsule radius) --- */
+    .explore-cluster {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .button-wrap {
+      position: relative;
+      z-index: 20;
+      border-radius: 9999px;
+      background: transparent;
+      pointer-events: none;
+      transition: all var(--anim--hover-time) var(--anim--hover-ease);
+    }
+
+    .button-shadow {
+      --shadow-cuttoff-fix: 32px;
+      position: absolute;
+      width: calc(100% + var(--shadow-cuttoff-fix));
+      height: calc(100% + var(--shadow-cuttoff-fix));
+      top: calc(0% - var(--shadow-cuttoff-fix) / 2);
+      left: calc(0% - var(--shadow-cuttoff-fix) / 2);
+      filter: blur(8px);
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .button-shadow::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 255, 255, 0.24),
+        rgba(255, 255, 255, 0.04) 70%,
+        transparent
+      );
+      width: calc(100% - var(--shadow-cuttoff-fix) - 4px);
+      height: calc(100% - var(--shadow-cuttoff-fix) - 4px);
+      top: calc(var(--shadow-cuttoff-fix) / 2 + 4px);
+      left: calc(var(--shadow-cuttoff-fix) / 2);
+      padding: 2px;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+      transition: all var(--anim--hover-time) var(--anim--hover-ease);
+      opacity: 1;
+    }
+
+    .glass-pill-btn {
+      --border-width: clamp(1.5px, 0.1rem, 3px);
+      all: unset;
+      cursor: pointer;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+      pointer-events: auto;
+      z-index: 3;
+      min-height: 62px;
+      padding: 16px 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(
+        -75deg,
+        rgba(255, 255, 255, 0.07),
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0.07)
+      );
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 5px rgba(255, 255, 255, 0.55),
+        0 10px 24px rgba(0, 0, 0, 0.75),
+        0 0 2px 4px inset rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px) saturate(150%);
+      -webkit-backdrop-filter: blur(8px) saturate(150%);
+      transition: all var(--anim--hover-time) var(--anim--hover-ease);
+    }
+
+    .glass-pill-btn:hover {
+      transform: scale(0.975);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.18),
+        inset 0 -3px 6px rgba(255, 255, 255, 0.72),
+        0 8px 28px rgba(255, 255, 255, 0.14),
+        0 0 2px 3px inset rgba(255, 255, 255, 0.35);
+    }
+
+    .glass-pill-btn span {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+      font-family: "Anurati", sans-serif;
+      font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      transition: all var(--anim--hover-time) var(--anim--hover-ease);
+    }
+
+    .glass-pill-btn span::after {
+      content: "";
+      display: block;
+      position: absolute;
+      width: calc(100% + 44px);
+      height: calc(100% + 22px);
+      top: -11px;
+      left: -22px;
+      border-radius: 9999px;
+      overflow: clip;
+      background: linear-gradient(
+        var(--angle-2),
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.45) 42% 52%,
+        rgba(255, 255, 255, 0) 58%
+      );
+      z-index: 3;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      background-size: 200% 200%;
+      background-position: 0% 50%;
+      background-repeat: no-repeat;
+      transition:
+        background-position calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease),
+        --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
+    }
+
+    .glass-pill-btn:hover span::after {
+      background-position: 25% 50%;
+    }
+
+    .glass-pill-btn:active span::after {
+      background-position: 50% 15%;
+      --angle-2: -15deg;
+    }
+
+    .glass-pill-btn::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: calc(0% - var(--border-width) / 2);
+      width: calc(100% + var(--border-width));
+      height: calc(100% + var(--border-width));
+      border-radius: 9999px;
+      padding: var(--border-width);
+      pointer-events: none;
+      background:
+        conic-gradient(
+          from var(--angle-1) at 50% 50%,
+          rgba(255, 255, 255, 0.85),
+          rgba(255, 255, 255, 0.08) 5% 40%,
+          rgba(255, 255, 255, 0.85) 50%,
+          rgba(255, 255, 255, 0.08) 60% 95%,
+          rgba(255, 255, 255, 0.85)
+        ),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.25));
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+      transition:
+        all var(--anim--hover-time) var(--anim--hover-ease),
+        --angle-1 500ms ease;
+    }
+
+    .glass-pill-btn:hover::after {
+      --angle-1: -125deg;
+    }
+
+    .glass-pill-btn:active::after {
+      --angle-1: -75deg;
+    }
+
+    .button-wrap:has(.glass-pill-btn:active) {
+      transform: rotate3d(1, 0, 0, 18deg);
+    }
+
+    /* --- WORLD OF GOO 2 + CODE 1 LIQUID GOO DROP-DOWN --- */
+    .goo-dropdown {
+      position: relative;
+      width: 320px;
+      margin-top: 10px;
+      filter: url(#goo);
+      pointer-events: none;
+    }
+
+    .goo-dropdown.is-open {
+      pointer-events: auto;
+    }
+
+    .goo-dropdown--top {
+      position: absolute;
+      top: 56px;
+      right: 0;
+      width: 260px;
+      margin-top: 0;
+      z-index: 60;
+    }
+
+    .goo-items {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0 24px;
+    }
+
+    .wog-drop-btn {
+      width: 280px;
+      padding: 15px 26px;
+      border-radius: 9999px;
+      text-decoration: none;
+      text-align: center;
+      font-family: "Anurati", sans-serif;
+      font-size: 0.96rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      background: linear-gradient(
+        180deg,
+        rgba(46, 51, 62, 0.96) 0%,
+        rgba(20, 23, 30, 0.98) 100%
+      );
+      border: 2px solid rgba(232, 228, 214, 0.88);
+      box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 0.35),
+        0 8px 18px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      transform: translateY(-44px) scaleY(0.75) scaleX(0.9);
+      transition:
+        transform 0.6s var(--wog-spring),
+        opacity 0.25s ease-out,
+        background 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .goo-dropdown--top .wog-drop-btn {
+      width: 240px;
+      font-size: 0.85rem;
+      padding: 13px 20px;
+    }
+
+    .goo-dropdown.is-open .wog-drop-btn {
+      opacity: 1;
+      transform: translateY(0) scaleY(1) scaleX(1);
+      transition-delay: calc(var(--idx, 0) * 70ms);
+    }
+
+    .wog-drop-btn:hover {
+      background: linear-gradient(
+        180deg,
+        rgba(70, 77, 94, 0.98) 0%,
+        rgba(34, 38, 48, 1) 100%
+      );
+      border-color: #ffffff;
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .top-banner {
+        padding: 12px 16px;
+      }
+      .nav-glass-trigger {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+      }
+      .glass-pill-btn {
+        padding: 14px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dotted Grid SVG -->
+  <svg class="bg-grid-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="dottedGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.08)" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#dottedGrid)" />
+  </svg>
+
+  <!-- Code 1 SVG #goo Filter -->
+  <svg class="sr-only" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur
+          id="gooBlur"
+          in="SourceGraphic"
+          stdDeviation="8"
+          result="blur"
+        />
+        <feColorMatrix
+          id="gooMatrix"
+          in="blur"
+          type="matrix"
+          values="
+            1 0 0 0 0
+            0 1 0 0 0
+            0 0 1 0 0
+            0 0 0 18 -8
+          "
+          result="goo"
+        />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- TOP BANNER -->
+  <header class="top-banner">
+    <a href="#" class="brand-left">
+      <img src="lvplus.png" alt="Levian AI Plus" class="brand-logo" />
+      <span class="brand-title">LEVIAN AI PLUS</span>
+    </a>
+
+    <div class="nav-right-wrap">
+      <button
+        type="button"
+        class="nav-glass-trigger"
+        id="bannerExploreBtn"
+        aria-expanded="false"
+        aria-controls="bannerGooDropdown"
+      >
+        <span>Explore versions</span>
+        <svg class="minimal-arrow" viewBox="0 0 24 24">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+
+      <div class="goo-dropdown goo-dropdown--top" id="bannerGooDropdown">
+        <div class="goo-items" id="bannerVersionItems"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CENTER STAGE -->
+  <main class="hero-stage">
+    <h1 class="hero-title">
+      WE'VE BEEN IMPROVING OVER THE DECADES. COME AND EXPLORE OUR HISTORY WITH US
+    </h1>
+
+    <div class="explore-cluster">
+      <div class="button-wrap">
+        <button
+          type="button"
+          class="glass-pill-btn"
+          id="heroExploreBtn"
+          aria-expanded="false"
+          aria-controls="heroGooDropdown"
+        >
+          <span>
+            <span>Explore Versions</span>
+            <svg class="minimal-arrow" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </span>
+        </button>
+        <div class="button-shadow"></div>
+      </div>
+
+      <div class="goo-dropdown" id="heroGooDropdown">
+        <div class="goo-items" id="heroVersionItems"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import gsap from "https://esm.sh/gsap@3.13.0";
+
+    // =========================================================================
+    // HOT-SWAPPABLE VERSIONS: Add, edit, or reorder entries here anytime
+    // =========================================================================
+    const VERSIONS = [
+      { label: "Levian AI V1", href: "LevianV1.html" },
+      { label: "LEVIAN AI V2", href: "LevianV2.html" }
+      // { label: "LEVIAN AI V3", href: "LevianV3.html" },
+    ];
+
+    const gooConfig = {
+      deviation: 8,
+      alpha: 18
+    };
+
+    function syncGooFilter() {
+      gsap.set("#gooBlur", { attr: { stdDeviation: gooConfig.deviation } });
+      gsap.set("#gooMatrix", {
+        attr: {
+          values: `
+            1 0 0 0 0
+            0 1 0 0 0
+            0 0 1 0 0
+            0 0 0 ${gooConfig.alpha} -8
+          `
+        }
+      });
+    }
+
+    syncGooFilter();
+
+    function renderVersionButtons() {
+      const targets = [
+        document.getElementById("heroVersionItems"),
+        document.getElementById("bannerVersionItems")
+      ];
+
+      targets.forEach((container) => {
+        container.innerHTML = "";
+        VERSIONS.forEach((item, idx) => {
+          const a = document.createElement("a");
+          a.className = "wog-drop-btn";
+          a.href = item.href;
+          a.textContent = item.label;
+          a.style.setProperty("--idx", idx);
+          container.appendChild(a);
+        });
+      });
+    }
+
+    renderVersionButtons();
+
+    const heroBtn = document.getElementById("heroExploreBtn");
+    const heroDrop = document.getElementById("heroGooDropdown");
+
+    const bannerBtn = document.getElementById("bannerExploreBtn");
+    const bannerDrop = document.getElementById("bannerGooDropdown");
+
+    function setDropdown(btn, drop, open) {
+      btn.setAttribute("aria-expanded", String(open));
+      drop.classList.toggle("is-open", open);
+    }
+
+    heroBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !heroDrop.classList.contains("is-open");
+      setDropdown(bannerBtn, bannerDrop, false);
+      setDropdown(heroBtn, heroDrop, open);
+    });
+
+    bannerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !bannerDrop.classList.contains("is-open");
+      setDropdown(heroBtn, heroDrop, false);
+      setDropdown(bannerBtn, bannerDrop, open);
+    });
+
+    document.addEventListener("click", () => {
+      setDropdown(heroBtn, heroDrop, false);
+      setDropdown(bannerBtn, bannerDrop, false);
+    });
+  </script>
+</body>
+</html>
