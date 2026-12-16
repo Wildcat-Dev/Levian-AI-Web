@@ -78,7 +78,7 @@
             --plus-hue: 0deg;
             --c2-conic-dark: rgba(0, 0, 0, 0.55);
             --c2-conic-light: rgba(255, 255, 255, 0.72);
-            --c2-sheen: rgba(255, 255, 255, 0.42);
+            --c2-sheen: rgba(255, 255, 255, 0.55);
         }
 
         [data-theme="light"] {
@@ -100,7 +100,7 @@
             --user-bubble: rgba(0, 120, 255, 0.08);
             --c2-conic-dark: rgba(0, 0, 0, 0.45);
             --c2-conic-light: rgba(255, 255, 255, 0.85);
-            --c2-sheen: rgba(255, 255, 255, 0.56);
+            --c2-sheen: rgba(255, 255, 255, 0.72);
         }
 
         [data-theme="blue"] {
@@ -264,7 +264,7 @@
                 0 12px 32px rgba(0, 0, 0, 0.28);
         }
 
-        /* --- CODE 2 EXACT GLASS BUTTON SYSTEM APPLIED TO ALL BUTTONS --- */
+        /* --- CODE 2 GLASS BUTTON SYSTEM WITH FULL-BUTTON LIGHT EFFECT --- */
         .c2-btn {
             --border-width: clamp(1px, 0.075rem, 2.5px);
             position: relative;
@@ -329,7 +329,6 @@
                 inset 0 0.25em 0.05em 0 rgba(0, 0, 0, 0.2);
         }
 
-        /* Code 2 conic rim border */
         .c2-btn::after {
             content: "";
             position: absolute;
@@ -370,7 +369,6 @@
             }
         }
 
-        /* Code 2 label + full-button-sized ::after sheen sweep */
         .c2-btn > .c2-label {
             position: relative;
             z-index: 2;
@@ -395,37 +393,39 @@
             text-shadow: 0.025em 0.2em 0.05em rgba(0, 0, 0, 0.18);
         }
 
+        /* Full-size light highlight that matches the button's exact bounds & border radius */
         .c2-btn > .c2-label::after {
             content: "";
             display: block;
             position: absolute;
-            inset: calc(var(--border-width) / 2);
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
             border-radius: inherit;
             overflow: clip;
-            background: radial-gradient(
-                ellipse 120% 120% at 50% 50%,
-                var(--c2-sheen) 0%,
-                rgba(255, 255, 255, 0.14) 55%,
-                rgba(255, 255, 255, 0) 100%
+            background: linear-gradient(
+                var(--angle-2),
+                rgba(255, 255, 255, 0) 8%,
+                var(--c2-sheen) 48%,
+                rgba(255, 255, 255, 0) 92%
             );
-            opacity: 0.35;
+            opacity: 0;
             z-index: 3;
             mix-blend-mode: screen;
             pointer-events: none;
             transition:
-                opacity var(--anim--hover-time) var(--anim--hover-ease),
-                transform var(--anim--hover-time) var(--anim--hover-ease),
+                opacity calc(var(--anim--hover-time) * 0.8) var(--anim--hover-ease),
                 --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
         }
 
         .c2-btn:hover > .c2-label::after {
-            opacity: 0.72;
-            --angle-2: -60deg;
+            opacity: 0.65;
+            --angle-2: -32deg;
         }
 
         .c2-btn:active > .c2-label::after {
             opacity: 1;
-            transform: scale(1.02);
             --angle-2: -15deg;
         }
 
@@ -433,10 +433,11 @@
             .c2-btn > .c2-label::after,
             .c2-btn:active > .c2-label::after {
                 --angle-2: -45deg;
+                opacity: 0.85;
             }
         }
 
-        /* --- CODE 3 GOO + KNOCKOUT VERSION DROPUP SYSTEM --- */
+        /* --- GOO VERSION DROPUP --- */
         .sr-only-select {
             position: absolute;
             opacity: 0;
@@ -448,87 +449,26 @@
         .goo-version-picker {
             position: relative;
             z-index: 140;
-            --c3-complete: 0;
             --c3-hue: 192;
             --c3-checked: hsl(var(--c3-hue) 90% 55%);
         }
 
-        .goo-version-picker.open {
-            --c3-complete: 100;
-        }
-
-        /* Code 3 knockout backdrop layer */
-        .goo-knockout-layer {
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            transform: translateX(-50%) translate3d(0, 0, 0);
-            width: 194px;
-            height: 36px;
-            border-radius: 100px;
-            filter: url(#remove-black);
-            pointer-events: none;
-            will-change: filter, transform, height;
-            z-index: 1;
-            transition:
-                height 520ms var(--goo-ease),
-                transform 520ms var(--goo-ease);
-        }
-
-        .goo-version-picker.open .goo-knockout-layer {
-            height: 138px;
-            transform: translateX(-50%) translate3d(0, -10px, 0);
-        }
-
-        .goo-knockout-masked {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 100px;
-            background: var(--c3-checked);
-            opacity: 0.28;
-            transition: opacity 320ms ease, background 260ms ease;
-        }
-
-        .goo-version-picker.open .goo-knockout-masked {
-            opacity: 0.42;
-        }
-
-        .goo-knockout-mask {
-            position: absolute;
-            left: 6%;
-            bottom: 6px;
-            width: 88%;
-            height: 24px;
-            border-radius: 100px;
-            background: #000;
-            transition:
-                height 520ms var(--goo-ease),
-                bottom 520ms var(--goo-ease),
-                border-radius 520ms var(--goo-ease);
-        }
-
-        .goo-version-picker.open .goo-knockout-mask {
-            height: 112px;
-            bottom: 10px;
-            border-radius: 22px;
-        }
-
-        /* Code 3 gooey indicator window */
+        /* Hidden until .open so nothing shows or moves when closed */
         .goo-gooey-layer {
             position: absolute;
             left: 50%;
-            bottom: calc(100% + 10px);
-            transform: translateX(-50%) translateY(18px) scale(0.84);
+            bottom: calc(100% + 4px);
+            transform: translateX(-50%) translateY(10px) scale(0.75);
             transform-origin: bottom center;
-            width: 196px;
-            min-height: 92px;
+            width: 184px;
+            height: 112px;
             pointer-events: none;
             opacity: 0;
-            z-index: 2;
+            filter: url(#goo);
+            z-index: 1;
             transition:
-                opacity 280ms ease,
-                transform 500ms var(--goo-ease);
+                opacity 240ms ease,
+                transform 480ms var(--goo-ease);
         }
 
         .goo-version-picker.open .goo-gooey-layer {
@@ -536,71 +476,21 @@
             transform: translateX(-50%) translateY(0) scale(1);
         }
 
-        .goo-liquids-wrapper {
+        .goo-blob-pill {
             position: relative;
             width: 100%;
             height: 100%;
             border-radius: 22px;
-            filter: blur(5px);
-            transition: filter 420ms var(--goo-ease);
+            background: color-mix(in oklch, var(--c3-checked), transparent 72%);
         }
 
-        .goo-version-picker.open .goo-liquids-wrapper {
-            filter: blur(0px);
-        }
-
-        .goo-liquids {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 22px;
-            overflow: visible;
-            filter: url(#goo);
-            transform: translate3d(0, 0, 0);
-        }
-
-        .goo-blob-node {
+        /* Hidden until .open */
+        .goo-dropup-tray {
             position: absolute;
             left: 50%;
-            border-radius: 16px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            box-shadow:
-                inset 0 0 3px 3px var(--c3-checked),
-                inset 0 1px 1px var(--glass-rim);
-            transform: translateX(-50%) scale(0.75);
-            transition:
-                transform 480ms var(--goo-ease),
-                top 480ms var(--goo-ease),
-                bottom 480ms var(--goo-ease);
-        }
-
-        .goo-blob-node.blob-top {
-            top: 22px;
-            width: 176px;
-            height: 36px;
-        }
-
-        .goo-blob-node.blob-bottom {
-            bottom: -14px;
-            width: 120px;
-            height: 28px;
-            border-radius: 999vw;
-        }
-
-        .goo-version-picker.open .goo-blob-node.blob-top {
-            top: 0;
-            transform: translateX(-50%) scale(1);
-        }
-
-        .goo-version-picker.open .goo-blob-node.blob-bottom {
-            bottom: -6px;
-            transform: translateX(-50%) scale(1.08);
-        }
-
-        .goo-dropup-tray {
-            position: relative;
-            z-index: 4;
+            bottom: calc(100% + 10px);
+            transform: translateX(-50%) translateY(12px) scale(0.9);
+            transform-origin: bottom center;
             min-width: 192px;
             padding: 8px;
             border-radius: 20px;
@@ -616,6 +506,18 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3;
+            transition:
+                opacity 240ms ease,
+                transform 460ms var(--goo-ease);
+        }
+
+        .goo-version-picker.open .goo-dropup-tray {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0) scale(1);
         }
 
         .goo-option-btn {
@@ -646,7 +548,7 @@
 
         .goo-trigger-btn {
             position: relative;
-            z-index: 5;
+            z-index: 4;
             padding: 8px 14px;
             font-size: 12px;
             white-space: nowrap;
@@ -1346,7 +1248,7 @@
 </head>
 <body>
 
-    <!-- Code 3 Goo & Knockout SVG Filters -->
+    <!-- SVG Goo Filter -->
     <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
         <defs>
             <filter id="goo">
@@ -1374,25 +1276,6 @@
                     in="SvgjsFeColorMatrix1001"
                     operator="atop"
                 ></feComposite>
-            </filter>
-            <filter id="remove-black" color-interpolation-filters="sRGB">
-                <feColorMatrix
-                    type="matrix"
-                    values="
-                        1 0 0 0 0
-                        0 1 0 0 0
-                        0 0 1 0 0
-                        -255 -255 -255 0 1
-                    "
-                    result="black-pixels"
-                />
-                <feMorphology
-                    in="black-pixels"
-                    operator="dilate"
-                    radius="0.5"
-                    result="smoothed"
-                />
-                <feComposite in="SourceGraphic" in2="smoothed" operator="out" />
             </filter>
         </defs>
     </svg>
@@ -1485,19 +1368,8 @@
                 </select>
 
                 <div class="goo-version-picker" id="versionPicker" onclick="event.stopPropagation()">
-                    <div class="goo-knockout-layer" aria-hidden="true">
-                        <div class="goo-knockout-masked">
-                            <div class="goo-knockout-mask"></div>
-                        </div>
-                    </div>
-
                     <div class="goo-gooey-layer" aria-hidden="true">
-                        <div class="goo-liquids-wrapper">
-                            <div class="goo-liquids">
-                                <div class="goo-blob-node blob-top"></div>
-                                <div class="goo-blob-node blob-bottom"></div>
-                            </div>
-                        </div>
+                        <div class="goo-blob-pill"></div>
                     </div>
 
                     <div class="goo-dropup-tray" id="versionDropupTray" role="listbox" aria-label="Levian versions">
