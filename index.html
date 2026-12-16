@@ -6,7 +6,7 @@
     <title>Levian AI V3</title>
     <link rel="icon" type="image/png" href="LEVIANICON.png">
     <!-- Google Identity Services SDK -->
-    <script src="[https://accounts.google.com/gsi/client](https://accounts.google.com/gsi/client)" async defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <style>
         @font-face {
@@ -43,6 +43,12 @@
             initial-value: -45deg;
         }
 
+        @property --plus-hue {
+            syntax: "<angle>";
+            inherits: true;
+            initial-value: 0deg;
+        }
+
         .anurati-font, .brand-name, #beta-text {
             font-family: 'Anurati', 'RostexWeb', sans-serif !important;
             text-transform: uppercase !important;
@@ -68,6 +74,8 @@
             --sidebar-width: 270px;
             --anim--hover-time: 400ms;
             --anim--hover-ease: cubic-bezier(0.25, 1, 0.5, 1);
+            --goo-ease: cubic-bezier(0.22, 1.35, 0.36, 1);
+            --plus-hue: 0deg;
         }
 
         [data-theme="light"] {
@@ -284,6 +292,7 @@
             gap: 8px;
             font-weight: 500;
             user-select: none;
+            overflow: hidden;
         }
 
         .c2-btn::after {
@@ -319,6 +328,9 @@
         .c2-btn > .c2-label {
             position: relative;
             z-index: 2;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -327,28 +339,26 @@
             transition: all var(--anim--hover-time) var(--anim--hover-ease);
         }
 
+        /* Rounded full-button lighting sweep */
         .c2-btn > .c2-label::after {
             content: "";
             display: block;
             position: absolute;
-            inset: -2px -6px;
+            inset: 0;
             border-radius: inherit;
-            overflow: clip;
-            background: linear-gradient(
-                var(--glass-angle-2),
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.48) 40% 50%,
-                rgba(255, 255, 255, 0) 55%
+            background: radial-gradient(
+                circle at 50% 0%,
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(255, 255, 255, 0.14) 55%,
+                rgba(255, 255, 255, 0) 100%
             );
+            opacity: 0.55;
             z-index: 3;
             mix-blend-mode: screen;
             pointer-events: none;
-            background-size: 200% 200%;
-            background-position: 0% 50%;
-            background-repeat: no-repeat;
             transition:
-                background-position calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease),
-                --glass-angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
+                opacity var(--anim--hover-time) var(--anim--hover-ease),
+                transform var(--anim--hover-time) var(--anim--hover-ease);
         }
 
         .c2-btn:hover {
@@ -358,24 +368,135 @@
             --glass-angle-1: -125deg;
             color: var(--accent);
             box-shadow:
-                inset 0 0.125em 0.125em rgba(255, 255, 255, 0.18),
+                inset 0 0.125em 0.125em rgba(255, 255, 255, 0.2),
                 inset 0 -0.125em 0.15em rgba(255, 255, 255, 0.72),
                 0 0.25em 0.85em var(--accent-glow),
                 0 0 0.1em 0.15em inset rgba(255, 255, 255, 0.4);
         }
 
         .c2-btn:hover > .c2-label::after {
-            background-position: 25% 50%;
+            opacity: 1;
+            transform: scale(1.04);
         }
 
         .c2-btn:active {
-            transform: scale(0.96) rotate3d(1, 0, 0, 14deg);
+            transform: scale(0.96);
             --glass-angle-1: -75deg;
         }
 
-        .c2-btn:active > .c2-label::after {
-            background-position: 50% 15%;
-            --glass-angle-2: -15deg;
+        /* --- GOOEY LIQUID GLASS VERSION DROPUP --- */
+        .sr-only-select {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+        }
+
+        .goo-version-picker {
+            position: relative;
+            z-index: 140;
+        }
+
+        .goo-gooey-layer {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100%;
+            min-width: 176px;
+            pointer-events: none;
+            filter: url(#levian-goo-filter);
+            z-index: 1;
+        }
+
+        .goo-blob-pill {
+            margin: 0 auto;
+            width: 100%;
+            height: 36px;
+            border-radius: 999vw;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 1px var(--glass-rim);
+            transition:
+                transform 520ms var(--goo-ease),
+                height 520ms var(--goo-ease),
+                border-radius 520ms var(--goo-ease),
+                background-color 300ms ease;
+        }
+
+        .goo-version-picker.open .goo-blob-pill.blob-dropup {
+            height: 112px;
+            border-radius: 20px;
+            transform: translateY(-42px) scaleY(1.03);
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .goo-dropup-tray {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 10px);
+            transform: translateX(-50%) translateY(14px) scale(0.86);
+            transform-origin: bottom center;
+            min-width: 186px;
+            padding: 8px;
+            border-radius: 20px;
+            background: var(--glass-surface);
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                inset 0 1px 1px var(--glass-rim),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.12),
+                0 14px 34px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3;
+            transition:
+                opacity 280ms ease,
+                transform 480ms var(--goo-ease);
+        }
+
+        .goo-version-picker.open .goo-dropup-tray {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .goo-option-btn {
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 12px;
+            border-radius: 14px;
+            justify-content: flex-start;
+            transition:
+                transform 360ms var(--goo-ease),
+                color 220ms ease,
+                box-shadow 250ms ease;
+        }
+
+        .goo-option-btn > .c2-label {
+            justify-content: flex-start;
+        }
+
+        .goo-option-btn.selected {
+            color: var(--accent);
+            box-shadow:
+                inset 0 0.125em 0.125em rgba(255, 255, 255, 0.22),
+                inset 0 -0.125em 0.15em var(--accent),
+                0 0 12px var(--accent-glow);
+        }
+
+        .goo-trigger-btn {
+            position: relative;
+            z-index: 4;
+            padding: 8px 14px;
+            font-size: 12px;
+            white-space: nowrap;
         }
 
         #sidebar {
@@ -697,7 +818,79 @@
             pointer-events: none;
         }
 
+        /* --- LEVIAN AI PLUS LIVE BACKGROUND ANIMATION FOR NEW / ACTIVE CHAT --- */
+        @keyframes levianPlusSpectrumCycle {
+            0% {
+                --plus-hue: 0deg;
+                background-position: 0% 50%;
+            }
+            50% {
+                --plus-hue: 180deg;
+                background-position: 100% 50%;
+            }
+            100% {
+                --plus-hue: 360deg;
+                background-position: 0% 50%;
+            }
+        }
+
+        #levianPlusChatBg {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            overflow: hidden;
+            transition: opacity 0.55s ease;
+        }
+
+        body.chat-active #levianPlusChatBg {
+            opacity: 1;
+        }
+
+        #levianPlusChatBg::before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background:
+                radial-gradient(circle at 18% 25%, hsla(calc(220deg + var(--plus-hue)), 92%, 42%, 0.42), transparent 55%),
+                radial-gradient(circle at 82% 22%, hsla(calc(275deg + var(--plus-hue)), 90%, 48%, 0.38), transparent 55%),
+                radial-gradient(circle at 50% 78%, hsla(calc(185deg + var(--plus-hue)), 95%, 45%, 0.36), transparent 58%),
+                radial-gradient(circle at 72% 68%, hsla(calc(320deg + var(--plus-hue)), 88%, 46%, 0.34), transparent 55%),
+                linear-gradient(
+                    135deg,
+                    hsla(calc(225deg + var(--plus-hue)), 85%, 14%, 0.85),
+                    hsla(calc(270deg + var(--plus-hue)), 80%, 16%, 0.85),
+                    hsla(calc(190deg + var(--plus-hue)), 85%, 15%, 0.85),
+                    hsla(calc(315deg + var(--plus-hue)), 80%, 16%, 0.85)
+                );
+            background-size: 240% 240%;
+            filter: blur(28px) saturate(150%);
+            animation: levianPlusSpectrumCycle 22s ease-in-out infinite;
+        }
+
+        /* Static dotted grid overlay for visual depth */
+        #levianPlusChatBg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.55;
+        }
+
+        [data-theme="light"] #levianPlusChatBg::after {
+            background-image: radial-gradient(rgba(17, 17, 20, 0.14) 1px, transparent 1px);
+        }
+
+        /* --- CHAT STREAM --- */
         #chat-stream {
+            position: relative;
             flex-grow: 1;
             padding: 36px 10%;
             overflow-y: auto;
@@ -707,9 +900,15 @@
             opacity: 0;
             transition: opacity 0.5s ease;
             padding-bottom: 150px;
+            z-index: 2;
         }
 
         body.chat-active #chat-stream { opacity: 1; }
+
+        #chat-stream > .msg-wrapper {
+            position: relative;
+            z-index: 2;
+        }
 
         .msg-wrapper { display: flex; width: 100%; gap: 14px; align-items: flex-start; }
         .msg-wrapper.user-wrapper { justify-content: flex-end; }
@@ -886,24 +1085,6 @@
             padding-bottom: 4px;
         }
 
-        select {
-            background: var(--glass-surface);
-            background-color: var(--glass-bg);
-            color: var(--text-main);
-            border: 1px solid var(--glass-border);
-            border-radius: 999vw;
-            padding: 8px 14px;
-            font-size: 12px;
-            cursor: pointer;
-            outline: none;
-            box-shadow: inset 0 1px 1px var(--glass-rim);
-        }
-
-        select option {
-            background: var(--bg-color);
-            color: var(--text-main);
-        }
-
         .send-btn {
             width: 38px;
             height: 38px;
@@ -1002,12 +1183,31 @@
                 transform: translateX(-100%);
             }
             #sidebar.open { transform: translateX(0); }
+            #levianPlusChatBg {
+                left: 0;
+                width: 100%;
+            }
             #input-container { width: 92%; }
             .msg { max-width: 88%; }
         }
     </style>
 </head>
 <body>
+
+    <!-- SVG Gooey Merge Filter -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+            <filter id="levian-goo-filter">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="
+                    1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 18 -7" result="goo" />
+                <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+            </filter>
+        </defs>
+    </svg>
 
     <div class="liquid-ambient" aria-hidden="true">
         <div class="liquid-orb orb-1"></div>
@@ -1085,15 +1285,36 @@
             <h1 id="hero-text">How can I help you today?</h1>
         </div>
 
+        <div id="levianPlusChatBg" aria-hidden="true"></div>
         <div id="chat-stream"></div>
 
         <div id="input-container" class="glass" onclick="focusInput(event)">
             <textarea id="userInput" placeholder="Talk with Levian..." rows="1" oninput="autoResize(this)" onkeydown="handleInput(event)"></textarea>
             <div class="controls">
-                <select id="modelSelect">
+                <select id="modelSelect" class="sr-only-select" aria-hidden="true" tabindex="-1">
                     <option value="gemini-3.1-flash-lite">1.5 Sparx (Lite)</option>
                     <option value="gemini-3.5-flash" selected>2.1 Lightning (PRO)</option>
                 </select>
+
+                <div class="goo-version-picker" id="versionPicker" onclick="event.stopPropagation()">
+                    <div class="goo-gooey-layer" aria-hidden="true">
+                        <div class="goo-blob-pill blob-dropup"></div>
+                    </div>
+
+                    <div class="goo-dropup-tray" id="versionDropupTray" role="listbox" aria-label="Levian versions">
+                        <button type="button" class="c2-btn goo-option-btn" data-value="gemini-3.1-flash-lite" onclick="selectVersion('gemini-3.1-flash-lite', '1.5 Sparx (Lite)')">
+                            <span class="c2-label">⚡ 1.5 Sparx (Lite)</span>
+                        </button>
+                        <button type="button" class="c2-btn goo-option-btn selected" data-value="gemini-3.5-flash" onclick="selectVersion('gemini-3.5-flash', '2.1 Lightning (PRO)')">
+                            <span class="c2-label">🌩️ 2.1 Lightning (PRO)</span>
+                        </button>
+                    </div>
+
+                    <button type="button" class="c2-btn goo-trigger-btn" id="versionTriggerBtn" onclick="toggleVersionDropup(event)" aria-expanded="false" aria-haspopup="listbox">
+                        <span class="c2-label"><span id="versionTriggerLabel">2.1 Lightning (PRO)</span> ▴</span>
+                    </button>
+                </div>
+
                 <button type="button" class="c2-btn send-btn" onclick="sendMessage(event)" aria-label="Send message">
                     <span class="c2-label">
                         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
@@ -1138,7 +1359,10 @@
             </div>
 
             <div class="settings-section" style="border-top:1px solid var(--glass-border); padding-top:15px;">
-                <span class="settings-label">DATA MANAGEMENT</span>
+                <span class="settings-label">ARCHIVES &amp; DATA</span>
+                <a class="c2-btn glass-btn" href="https://levianai.qzz.io/levianaiplus" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+                    <span class="c2-label">Check the Levian Plus Archives</span>
+                </a>
                 <button type="button" class="c2-btn glass-btn" style="color:#ff5c5c;" onclick="clearAllChats()"><span class="c2-label">Clear All Saved Conversations</span></button>
             </div>
         </div>
@@ -1176,9 +1400,38 @@
             fetchOAuthKey();
         }
 
+        function toggleVersionDropup(e) {
+            if (e) e.stopPropagation();
+            const picker = document.getElementById('versionPicker');
+            const trigger = document.getElementById('versionTriggerBtn');
+            const isOpen = picker.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function selectVersion(modelValue, displayLabel) {
+            const selectEl = document.getElementById('modelSelect');
+            if (selectEl) selectEl.value = modelValue;
+
+            const labelEl = document.getElementById('versionTriggerLabel');
+            if (labelEl) labelEl.textContent = displayLabel;
+
+            document.querySelectorAll('.goo-option-btn').forEach(btn => {
+                if (btn.getAttribute('data-value') === modelValue) {
+                    btn.classList.add('selected');
+                } else {
+                    btn.classList.remove('selected');
+                }
+            });
+
+            const picker = document.getElementById('versionPicker');
+            const trigger = document.getElementById('versionTriggerBtn');
+            if (picker) picker.classList.remove('open');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+
         async function fetchOAuthKey() {
             try {
-                const res = await fetch("[https://nova-tech-web.aroush-yt31.workers.dev/levian?model=config](https://nova-tech-web.aroush-yt31.workers.dev/levian?model=config)", { method: "POST" });
+                const res = await fetch("https://nova-tech-web.aroush-yt31.workers.dev/levian?model=config", { method: "POST" });
                 const data = await res.json();
                 if (data.gOAuthKey) {
                     cachedOAuthKey = data.gOAuthKey;
@@ -1212,6 +1465,13 @@
         window.addEventListener('click', () => {
             const menu = document.getElementById('profileMenu');
             if (menu) menu.classList.remove('active');
+
+            const picker = document.getElementById('versionPicker');
+            const trigger = document.getElementById('versionTriggerBtn');
+            if (picker && picker.classList.contains('open')) {
+                picker.classList.remove('open');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
         });
 
         async function triggerGoogleLogin() {
@@ -1441,7 +1701,7 @@
 
         async function fetchAutoTitleInBackground(sessionId, userPrompt, aiResponse) {
             try {
-                const workerUrl = `[https://nova-tech-web.aroush-yt31.workers.dev/levian?model=gemini-3.1-flash-lite](https://nova-tech-web.aroush-yt31.workers.dev/levian?model=gemini-3.1-flash-lite)`;
+                const workerUrl = `https://nova-tech-web.aroush-yt31.workers.dev/levian?model=gemini-3.1-flash-lite`;
                 const titlePrompt = `what should be the name of this conversation in short term title don't say anything else except the title. Context: User asked "${userPrompt.substring(0,200)}", AI answered "${aiResponse.substring(0,200)}"`;
 
                 const res = await fetch(workerUrl, {
@@ -1523,7 +1783,7 @@
 
             try {
                 const selectedModel = document.getElementById('modelSelect').value;
-                const workerUrl = `[https://nova-tech-web.aroush-yt31.workers.dev/levian?model=$](https://nova-tech-web.aroush-yt31.workers.dev/levian?model=$){selectedModel}`;
+                const workerUrl = `https://nova-tech-web.aroush-yt31.workers.dev/levian?model=${selectedModel}`;
 
                 const res = await fetch(workerUrl, {
                     method: "POST",
@@ -1613,7 +1873,13 @@
         }
 
         function focusInput(e) {
-            if (e.target.tagName !== 'SELECT' && e.target.tagName !== 'BUTTON' && !e.target.closest('button')) {
+            if (
+                e.target.tagName !== 'SELECT' &&
+                e.target.tagName !== 'BUTTON' &&
+                e.target.tagName !== 'A' &&
+                !e.target.closest('button') &&
+                !e.target.closest('.goo-version-picker')
+            ) {
                 input.focus();
             }
         }
@@ -1653,8 +1919,8 @@
         }
 
         function copyCodeBlock(blockId, btnEl) {
-            const code = codeBlockStore.get(blockId);
-            if (typeof code !== 'string') return;
+            const entry = codeBlockStore.get(blockId);
+            if (!entry || typeof entry.code !== 'string') return;
             const labelSpan = btnEl.querySelector('.c2-label');
             const finishFeedback = () => {
                 if (labelSpan) {
@@ -1664,9 +1930,9 @@
                 }
             };
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(code).then(finishFeedback).catch(() => fallbackCopy(code, finishFeedback));
+                navigator.clipboard.writeText(entry.code).then(finishFeedback).catch(() => fallbackCopy(entry.code, finishFeedback));
             } else {
-                fallbackCopy(code, finishFeedback);
+                fallbackCopy(entry.code, finishFeedback);
             }
         }
 
@@ -1702,7 +1968,6 @@
 
         function formatMarkdown(str) {
             const codeBlocks = [];
-            // Extract closed fenced code blocks first, or an unclosed trailing block while streaming
             const fenceRegex = /```([a-zA-Z0-9#+_-]*)[ \t]*\r?\n?([\s\S]*?)(?:```|$)/g;
             const withPlaceholders = String(str).replace(fenceRegex, (match, lang, codeBody) => {
                 const trimmedCode = codeBody.replace(/\r?\n$/, '');
