@@ -40,42 +40,61 @@
       initial-value: -45deg;
     }
 
-    /* --- ANIMATED BACKGROUND GRADIENT PROPERTIES --- */
+      /* --- ANIMATED FULL-SPECTRUM BACKGROUND GRADIENT PROPERTIES --- */
     @property --grad-hue-1 {
       syntax: "<angle>";
       inherits: false;
-      initial-value: 215deg;
+      initial-value: 0deg;
     }
 
     @property --grad-hue-2 {
       syntax: "<angle>";
       inherits: false;
-      initial-value: 275deg;
+      initial-value: 135deg;
+    }
+
+    @property --grad-hue-3 {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 250deg;
     }
 
     @property --grad-x1 {
       syntax: "<percentage>";
       inherits: false;
-      initial-value: 20%;
+      initial-value: 18%;
     }
 
     @property --grad-y1 {
       syntax: "<percentage>";
       inherits: false;
-      initial-value: 25%;
+      initial-value: 22%;
     }
 
     @property --grad-x2 {
       syntax: "<percentage>";
       inherits: false;
-      initial-value: 80%;
+      initial-value: 82%;
     }
 
     @property --grad-y2 {
       syntax: "<percentage>";
       inherits: false;
-      initial-value: 75%;
+      initial-value: 74%;
     }
+
+    @property --grad-x3 {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 52%;
+    }
+
+    @property --grad-y3 {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 48%;
+    }
+
 
     :root {
       --anim--hover-time: 400ms;
@@ -133,6 +152,7 @@
     }
 
     /* --- AUTOMATICALLY CHANGING AMBIENT GRADIENT LAYER --- */
+       /* --- AUTOMATICALLY CHANGING FULL-SPECTRUM GRADIENT LAYER --- */
     .bg-animated-gradient {
       position: fixed;
       inset: 0;
@@ -141,56 +161,98 @@
       background:
         radial-gradient(
           circle at var(--grad-x1) var(--grad-y1),
-          hsla(var(--grad-hue-1), 85%, 45%, 0.34) 0%,
-          transparent 55%
+          hsla(var(--grad-hue-1), 92%, 48%, 0.36) 0%,
+          transparent 54%
         ),
         radial-gradient(
           circle at var(--grad-x2) var(--grad-y2),
-          hsla(var(--grad-hue-2), 80%, 42%, 0.30) 0%,
-          transparent 58%
+          hsla(var(--grad-hue-2), 90%, 46%, 0.32) 0%,
+          transparent 56%
         ),
         radial-gradient(
-          circle at 50% 50%,
-          hsla(calc(var(--grad-hue-1) + 45deg), 70%, 18%, 0.45) 0%,
-          #030306 85%
-        );
-      animation: ambientGradientShift 18s ease-in-out infinite alternate;
+          circle at var(--grad-x3) var(--grad-y3),
+          hsla(var(--grad-hue-3), 88%, 42%, 0.28) 0%,
+          transparent 62%
+        ),
+        #030306;
+      animation: ambientGradientShift 24s linear infinite;
     }
 
     @keyframes ambientGradientShift {
+      /* Red + Green + Dark Blue */
       0% {
-        --grad-hue-1: 210deg;
-        --grad-hue-2: 275deg;
+        --grad-hue-1: 0deg;
+        --grad-hue-2: 130deg;
+        --grad-hue-3: 235deg;
         --grad-x1: 18%;
         --grad-y1: 22%;
         --grad-x2: 82%;
+        --grad-y2: 75%;
+        --grad-x3: 48%;
+        --grad-y3: 52%;
+      }
+      /* Orange + Light Blue + Purple */
+      20% {
+        --grad-hue-1: 28deg;
+        --grad-hue-2: 195deg;
+        --grad-hue-3: 280deg;
+        --grad-x1: 42%;
+        --grad-y1: 18%;
+        --grad-x2: 76%;
+        --grad-y2: 36%;
+        --grad-x3: 25%;
+        --grad-y3: 76%;
+      }
+      /* Yellow + Dark Blue + Red */
+      40% {
+        --grad-hue-1: 52deg;
+        --grad-hue-2: 235deg;
+        --grad-hue-3: 355deg;
+        --grad-x1: 78%;
+        --grad-y1: 26%;
+        --grad-x2: 32%;
         --grad-y2: 78%;
+        --grad-x3: 58%;
+        --grad-y3: 46%;
       }
-      33% {
-        --grad-hue-1: 265deg;
-        --grad-hue-2: 190deg;
+      /* Green + Purple + Orange */
+      60% {
+        --grad-hue-1: 135deg;
+        --grad-hue-2: 282deg;
+        --grad-hue-3: 26deg;
         --grad-x1: 72%;
-        --grad-y1: 28%;
-        --grad-x2: 25%;
-        --grad-y2: 70%;
+        --grad-y1: 74%;
+        --grad-x2: 22%;
+        --grad-y2: 30%;
+        --grad-x3: 60%;
+        --grad-y3: 24%;
       }
-      66% {
-        --grad-hue-1: 185deg;
-        --grad-hue-2: 315deg;
-        --grad-x1: 65%;
-        --grad-y1: 75%;
-        --grad-x2: 30%;
-        --grad-y2: 20%;
-      }
-      100% {
-        --grad-hue-1: 295deg;
-        --grad-hue-2: 220deg;
-        --grad-x1: 24%;
+      /* Light Blue + Red + Yellow */
+      80% {
+        --grad-hue-1: 195deg;
+        --grad-hue-2: 358deg;
+        --grad-hue-3: 50deg;
+        --grad-x1: 28%;
         --grad-y1: 68%;
-        --grad-x2: 78%;
-        --grad-y2: 26%;
+        --grad-x2: 74%;
+        --grad-y2: 24%;
+        --grad-x3: 46%;
+        --grad-y3: 64%;
+      }
+      /* Seamless loop back to start */
+      100% {
+        --grad-hue-1: 360deg;
+        --grad-hue-2: 490deg;
+        --grad-hue-3: 595deg;
+        --grad-x1: 18%;
+        --grad-y1: 22%;
+        --grad-x2: 82%;
+        --grad-y2: 75%;
+        --grad-x3: 48%;
+        --grad-y3: 52%;
       }
     }
+
 
     /* Subtle dotted grid backdrop above the shifting gradient */
     .bg-grid-svg {
