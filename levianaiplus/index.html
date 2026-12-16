@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEVIAN AI PLUS</title>
   <style>
-    /* --- CUSTOM FONTS (Web-served first, supports both .otf and .ttf) --- */
+    /* --- CUSTOM FONTS (Supports both .otf and .ttf automatically) --- */
     @font-face {
       font-family: "RostexWeb";
       src: url("./rostex.otf") format("opentype"),
@@ -14,9 +14,9 @@
     }
 
     @font-face {
-      font-family: "InterphasesProWeb";
-      src: url("./interphasespro.ttf") format("truetype"),
-           url("./interphasespro.otf") format("opentype");
+      font-family: "SFProWeb";
+      src: url("./sfpro.ttf") format("truetype"),
+           url("./sfpro.otf") format("opentype");
       font-display: swap;
     }
 
@@ -40,7 +40,7 @@
       initial-value: -45deg;
     }
 
-      /* --- ANIMATED FULL-SPECTRUM BACKGROUND GRADIENT PROPERTIES --- */
+    /* --- ANIMATED FULL-SPECTRUM BACKGROUND GRADIENT PROPERTIES --- */
     @property --grad-hue-1 {
       syntax: "<angle>";
       inherits: false;
@@ -95,7 +95,6 @@
       initial-value: 48%;
     }
 
-
     :root {
       --anim--hover-time: 400ms;
       --anim--hover-ease: cubic-bezier(0.25, 1, 0.5, 1);
@@ -124,6 +123,7 @@
         1 100%
       );
       --text-white: #ffffff;
+      --rail-size: 84px;
     }
 
     *,
@@ -151,8 +151,7 @@
       position: relative;
     }
 
-    /* --- AUTOMATICALLY CHANGING AMBIENT GRADIENT LAYER --- */
-       /* --- AUTOMATICALLY CHANGING FULL-SPECTRUM GRADIENT LAYER --- */
+    /* --- AUTOMATICALLY CHANGING FULL-SPECTRUM GRADIENT LAYER --- */
     .bg-animated-gradient {
       position: fixed;
       inset: 0;
@@ -179,7 +178,6 @@
     }
 
     @keyframes ambientGradientShift {
-      /* Red + Green + Dark Blue */
       0% {
         --grad-hue-1: 0deg;
         --grad-hue-2: 130deg;
@@ -191,7 +189,6 @@
         --grad-x3: 48%;
         --grad-y3: 52%;
       }
-      /* Orange + Light Blue + Purple */
       20% {
         --grad-hue-1: 28deg;
         --grad-hue-2: 195deg;
@@ -203,7 +200,6 @@
         --grad-x3: 25%;
         --grad-y3: 76%;
       }
-      /* Yellow + Dark Blue + Red */
       40% {
         --grad-hue-1: 52deg;
         --grad-hue-2: 235deg;
@@ -215,7 +211,6 @@
         --grad-x3: 58%;
         --grad-y3: 46%;
       }
-      /* Green + Purple + Orange */
       60% {
         --grad-hue-1: 135deg;
         --grad-hue-2: 282deg;
@@ -227,7 +222,6 @@
         --grad-x3: 60%;
         --grad-y3: 24%;
       }
-      /* Light Blue + Red + Yellow */
       80% {
         --grad-hue-1: 195deg;
         --grad-hue-2: 358deg;
@@ -239,7 +233,6 @@
         --grad-x3: 46%;
         --grad-y3: 64%;
       }
-      /* Seamless loop back to start */
       100% {
         --grad-hue-1: 360deg;
         --grad-hue-2: 490deg;
@@ -253,8 +246,7 @@
       }
     }
 
-
-    /* Subtle dotted grid backdrop above the shifting gradient */
+    /* Dotted Grid SVG */
     .bg-grid-svg {
       position: fixed;
       inset: 0;
@@ -264,41 +256,37 @@
       pointer-events: none;
     }
 
-    /* --- TOP BANNER --- */
-    .top-banner {
-      position: sticky;
+    /* --- PERSISTENT TOP-LEFT LOGO SQUARE --- */
+    .corner-logo-anchor {
+      position: fixed;
       top: 0;
-      z-index: 50;
-      width: 100%;
-      min-height: 84px;
-      padding: 6px 28px 6px 8px;
+      left: 0;
+      width: var(--rail-size);
+      height: var(--rail-size);
+      padding: 6px;
+      z-index: 80;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: rgba(10, 10, 14, 0.45);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      justify-content: center;
+      cursor: pointer;
       text-decoration: none;
-      color: var(--text-white);
-      flex-shrink: 0;
     }
 
     .logo-box {
       width: 72px;
       height: 72px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: transparent;
-      flex-shrink: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background 0.25s ease;
+    }
+
+    .corner-logo-anchor:hover .logo-box {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .brand-logo {
@@ -308,6 +296,50 @@
       display: block;
     }
 
+    /* --- MORPHING RIBBON SHELL (Top Banner -> Left Windows 11 Taskbar) --- */
+    .ribbon-shell {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: var(--rail-size);
+      z-index: 60;
+      background: rgba(12, 12, 16, 0.56);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      border-right: 1px solid transparent;
+      overflow: visible;
+    }
+
+    .ribbon-shell.is-vertical {
+      width: var(--rail-size);
+      height: 100vh;
+      border-bottom-color: transparent;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .top-banner-inner {
+      width: 100%;
+      height: 100%;
+      padding: 6px 28px 6px calc(var(--rail-size) + 10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: opacity 0.24s ease, transform 0.28s ease;
+    }
+
+    .top-banner-inner.is-wiped {
+      opacity: 0;
+      transform: translateX(-18px);
+      pointer-events: none;
+    }
+
+    .top-banner-inner.is-hidden {
+      display: none;
+    }
+
     .brand-title {
       font-family: "RostexWeb", "Rostex", sans-serif;
       font-size: clamp(1rem, 2vw, 1.5rem);
@@ -315,148 +347,55 @@
       text-transform: uppercase;
       color: var(--text-white);
       line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    /* --- TOP-RIGHT CLICKABLE LIQUID GLASS BANNER SECTION --- */
-    .nav-right-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .nav-glass-trigger {
-      --border-width: clamp(1px, 0.08rem, 2px);
-      all: unset;
-      cursor: pointer;
-      position: relative;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 22px;
-      border-radius: 999vw;
-      font-family: "InterphasesProWeb", "InterphasesPro", sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      color: var(--text-white);
-      background: linear-gradient(
-        -75deg,
-        rgba(255, 255, 255, 0.06),
-        rgba(255, 255, 255, 0.22),
-        rgba(255, 255, 255, 0.06)
-      );
-      box-shadow:
-        inset 0 0.12em 0.12em rgba(255, 255, 255, 0.12),
-        inset 0 -0.12em 0.15em rgba(255, 255, 255, 0.45),
-        0 6px 20px rgba(0, 0, 0, 0.65),
-        0 0 0.1em 0.18em inset rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: all var(--anim--hover-time) var(--anim--hover-ease);
-      user-select: none;
-    }
-
-    .nav-glass-trigger::after {
-      content: "";
-      position: absolute;
-      inset: calc(0% - var(--border-width) / 2);
-      width: calc(100% + var(--border-width));
-      height: calc(100% + var(--border-width));
-      border-radius: 999vw;
-      padding: var(--border-width);
-      pointer-events: none;
-      background:
-        conic-gradient(
-          from var(--angle-1) at 50% 50%,
-          rgba(255, 255, 255, 0.75),
-          rgba(255, 255, 255, 0.08) 5% 40%,
-          rgba(255, 255, 255, 0.75) 50%,
-          rgba(255, 255, 255, 0.08) 60% 95%,
-          rgba(255, 255, 255, 0.75)
-        ),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.2));
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-      -webkit-mask-composite: xor;
-      transition: all var(--anim--hover-time) var(--anim--hover-ease), --angle-1 500ms ease;
-    }
-
-    .nav-glass-trigger:hover {
-      --angle-1: -125deg;
-      transform: scale(0.985);
-    }
-
-    .nav-glass-trigger:active {
-      --angle-1: -75deg;
-      transform: scale(0.96);
-    }
-
-    .minimal-arrow {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      fill: none;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .is-open .minimal-arrow,
-    .nav-glass-trigger[aria-expanded="true"] .minimal-arrow {
-      transform: rotate(180deg);
-    }
-
-    /* --- MAIN CENTER SECTION --- */
-    .hero-stage {
-      position: relative;
-      z-index: 10;
-      flex: 1;
+    /* --- WINDOWS 11 STYLE VERTICAL TASKBAR INTERIOR --- */
+    .left-taskbar-inner {
+      display: none;
       width: 100%;
+      height: 100%;
+      padding-top: var(--rail-size);
+      padding-bottom: 24px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .left-taskbar-inner.is-visible {
+      display: flex;
+    }
+
+    .taskbar-dock {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 64px 24px 140px;
+      gap: 16px;
     }
 
-    .hero-title {
-      font-family: "AnuratiWeb", "Anurati", sans-serif;
-      font-size: clamp(1.65rem, 3.8vw, 3.4rem);
-      line-height: 1.38;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      max-width: 1060px;
-      margin-bottom: 52px;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
-    }
-
-    /* --- LIQUID GLASS PILL BUTTON --- */
-    .explore-cluster {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
+    /* --- CODE 2 BUTTON SYSTEM ADAPTED FOR DARK LIQUID GLASS --- */
     .button-wrap {
+      --btn-font-size: clamp(1rem, 1.5vw, 1.35rem);
+      --btn-radius: 999vw;
       position: relative;
-      z-index: 20;
-      border-radius: 9999px;
+      z-index: 2;
+      border-radius: var(--btn-radius);
       background: transparent;
       pointer-events: none;
+      font-size: var(--btn-font-size);
       transition: all var(--anim--hover-time) var(--anim--hover-ease);
     }
 
     .button-shadow {
-      --shadow-cuttoff-fix: 32px;
+      --shadow-cuttoff-fix: 2em;
       position: absolute;
       width: calc(100% + var(--shadow-cuttoff-fix));
       height: calc(100% + var(--shadow-cuttoff-fix));
       top: calc(0% - var(--shadow-cuttoff-fix) / 2);
       left: calc(0% - var(--shadow-cuttoff-fix) / 2);
-      filter: blur(8px);
+      filter: blur(clamp(2px, 0.125em, 12px));
       overflow: visible;
       pointer-events: none;
     }
@@ -466,96 +405,101 @@
       position: absolute;
       z-index: 0;
       inset: 0;
-      border-radius: 9999px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(255, 255, 255, 0.24),
-        rgba(255, 255, 255, 0.04) 70%,
-        transparent
-      );
-      width: calc(100% - var(--shadow-cuttoff-fix) - 4px);
-      height: calc(100% - var(--shadow-cuttoff-fix) - 4px);
-      top: calc(var(--shadow-cuttoff-fix) / 2 + 4px);
-      left: calc(var(--shadow-cuttoff-fix) / 2);
-      padding: 2px;
+      border-radius: var(--btn-radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+      width: calc(100% - var(--shadow-cuttoff-fix) - 0.25em);
+      height: calc(100% - var(--shadow-cuttoff-fix) - 0.25em);
+      top: calc(var(--shadow-cuttoff-fix) - 0.5em);
+      left: calc(var(--shadow-cuttoff-fix) - 0.875em);
+      padding: 0.125em;
+      box-sizing: border-box;
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude;
       -webkit-mask-composite: xor;
       transition: all var(--anim--hover-time) var(--anim--hover-ease);
+      overflow: visible;
       opacity: 1;
     }
 
-    .glass-pill-btn {
-      --border-width: clamp(1.5px, 0.1rem, 3px);
+    .code2-btn {
+      --border-width: clamp(1px, 0.0625em, 4px);
       all: unset;
       cursor: pointer;
       position: relative;
-      -webkit-tap-highlight-color: transparent;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
       pointer-events: auto;
       z-index: 3;
-      min-height: 62px;
-      padding: 16px 44px;
-      border-radius: 9999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: linear-gradient(
         -75deg,
-        rgba(255, 255, 255, 0.08),
-        rgba(255, 255, 255, 0.24),
-        rgba(255, 255, 255, 0.08)
+        rgba(255, 255, 255, 0.06),
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0.06)
       );
+      border-radius: var(--btn-radius);
       box-shadow:
-        inset 0 2px 2px rgba(255, 255, 255, 0.16),
-        inset 0 -3px 5px rgba(255, 255, 255, 0.55),
-        0 10px 24px rgba(0, 0, 0, 0.65),
-        0 0 2px 4px inset rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
+        inset 0 0.125em 0.125em rgba(255, 255, 255, 0.14),
+        inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+        0 0.25em 0.125em -0.125em rgba(0, 0, 0, 0.45),
+        0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.2),
+        0 0 0 0 rgba(255, 255, 255, 1);
+      backdrop-filter: blur(clamp(1px, 0.125em, 4px)) saturate(160%);
+      -webkit-backdrop-filter: blur(clamp(1px, 0.125em, 4px)) saturate(160%);
       transition: all var(--anim--hover-time) var(--anim--hover-ease);
     }
 
-    .glass-pill-btn:hover {
+    .code2-btn:hover {
       transform: scale(0.975);
-      backdrop-filter: blur(4px) saturate(180%);
-      -webkit-backdrop-filter: blur(4px) saturate(180%);
+      backdrop-filter: blur(0.01em) saturate(180%);
+      -webkit-backdrop-filter: blur(0.01em) saturate(180%);
       box-shadow:
-        inset 0 2px 2px rgba(255, 255, 255, 0.18),
-        inset 0 -3px 6px rgba(255, 255, 255, 0.72),
-        0 8px 28px rgba(255, 255, 255, 0.16),
-        0 0 2px 3px inset rgba(255, 255, 255, 0.35);
+        inset 0 0.125em 0.125em rgba(255, 255, 255, 0.18),
+        inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.65),
+        0 0.15em 0.05em -0.1em rgba(0, 0, 0, 0.5),
+        0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.5),
+        0 0 0 0 rgba(255, 255, 255, 1);
     }
 
-    .glass-pill-btn span {
+    .code2-btn span {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      gap: 10px;
       user-select: none;
-      font-family: "AnuratiWeb", "Anurati", sans-serif;
-      font-size: clamp(0.95rem, 1.35vw, 1.15rem);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-white);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      font-family: "SFProWeb", -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+      font-size: 1em;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0em 0.2em 0.08em rgba(0, 0, 0, 0.45);
       transition: all var(--anim--hover-time) var(--anim--hover-ease);
+      padding-inline: 1.5em;
+      padding-block: 0.875em;
     }
 
-    .glass-pill-btn span::after {
+    .code2-btn:hover span {
+      text-shadow: 0.025em 0.025em 0.04em rgba(0, 0, 0, 0.55);
+    }
+
+    .code2-btn span::after {
       content: "";
       display: block;
       position: absolute;
-      width: calc(100% + 44px);
-      height: calc(100% + 22px);
-      top: -11px;
-      left: -22px;
-      border-radius: 9999px;
+      width: calc(100% - var(--border-width));
+      height: calc(100% - var(--border-width));
+      top: calc(0% + var(--border-width) / 2);
+      left: calc(0% + var(--border-width) / 2);
+      box-sizing: border-box;
+      border-radius: var(--btn-radius);
       overflow: clip;
       background: linear-gradient(
         var(--angle-2),
         rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.45) 42% 52%,
-        rgba(255, 255, 255, 0) 58%
+        rgba(255, 255, 255, 0.5) 40% 50%,
+        rgba(255, 255, 255, 0) 55%
       );
       z-index: 3;
       mix-blend-mode: screen;
@@ -568,56 +512,215 @@
         --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
     }
 
-    .glass-pill-btn:hover span::after {
+    .code2-btn:hover span::after {
       background-position: 25% 50%;
     }
 
-    .glass-pill-btn:active span::after {
+    .code2-btn:active span::after {
       background-position: 50% 15%;
       --angle-2: -15deg;
     }
 
-    .glass-pill-btn::after {
+    @media (hover: none) and (pointer: coarse) {
+      .code2-btn span::after,
+      .code2-btn:active span::after {
+        --angle-2: -45deg;
+      }
+    }
+
+    .code2-btn::after {
       content: "";
       position: absolute;
       z-index: 1;
-      inset: calc(0% - var(--border-width) / 2);
+      inset: 0;
+      border-radius: var(--btn-radius);
       width: calc(100% + var(--border-width));
       height: calc(100% + var(--border-width));
-      border-radius: 9999px;
+      top: calc(0% - var(--border-width) / 2);
+      left: calc(0% - var(--border-width) / 2);
       padding: var(--border-width);
-      pointer-events: none;
+      box-sizing: border-box;
       background:
         conic-gradient(
           from var(--angle-1) at 50% 50%,
-          rgba(255, 255, 255, 0.85),
-          rgba(255, 255, 255, 0.08) 5% 40%,
-          rgba(255, 255, 255, 0.85) 50%,
-          rgba(255, 255, 255, 0.08) 60% 95%,
-          rgba(255, 255, 255, 0.85)
+          rgba(255, 255, 255, 0.8),
+          rgba(255, 255, 255, 0.05) 5% 40%,
+          rgba(255, 255, 255, 0.8) 50%,
+          rgba(255, 255, 255, 0.05) 60% 95%,
+          rgba(255, 255, 255, 0.8)
         ),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.25));
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.25));
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude;
       -webkit-mask-composite: xor;
       transition:
         all var(--anim--hover-time) var(--anim--hover-ease),
         --angle-1 500ms ease;
+      box-shadow: inset 0 0 0 calc(var(--border-width) / 2) rgba(255, 255, 255, 0.45);
     }
 
-    .glass-pill-btn:hover::after {
+    .code2-btn:hover::after {
       --angle-1: -125deg;
     }
 
-    .glass-pill-btn:active::after {
+    .code2-btn:active::after {
       --angle-1: -75deg;
     }
 
-    .button-wrap:has(.glass-pill-btn:active) {
-      transform: rotate3d(1, 0, 0, 18deg);
+    @media (hover: none) and (pointer: coarse) {
+      .code2-btn::after,
+      .code2-btn:hover::after,
+      .code2-btn:active::after {
+        --angle-1: -75deg;
+      }
     }
 
-    /* --- WORLD OF GOO 2 + CODE 1 LIQUID GOO DROP-DOWN --- */
+    .button-wrap:has(.code2-btn:hover) .button-shadow {
+      filter: blur(clamp(2px, 0.0625em, 6px));
+      transition: filter var(--anim--hover-time) var(--anim--hover-ease);
+    }
+
+    .button-wrap:has(.code2-btn:hover) .button-shadow::after {
+      top: calc(var(--shadow-cuttoff-fix) - 0.875em);
+      opacity: 1;
+    }
+
+    .button-wrap:has(.code2-btn:active) {
+      transform: rotate3d(1, 0, 0, 25deg);
+    }
+
+    .button-wrap:has(.code2-btn:active) .code2-btn {
+      box-shadow:
+        inset 0 0.125em 0.125em rgba(255, 255, 255, 0.14),
+        inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.55),
+        0 0.125em 0.125em -0.125em rgba(0, 0, 0, 0.45),
+        0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.25),
+        0 0.225em 0.05em 0 rgba(0, 0, 0, 0.25),
+        0 0.25em 0 0 rgba(255, 255, 255, 0.65),
+        inset 0 0.25em 0.05em 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .button-wrap:has(.code2-btn:active) .button-shadow {
+      filter: blur(clamp(2px, 0.125em, 12px));
+    }
+
+    .button-wrap:has(.code2-btn:active) .button-shadow::after {
+      top: calc(var(--shadow-cuttoff-fix) - 0.5em);
+      opacity: 0.75;
+    }
+
+    .button-wrap:has(.code2-btn:active) span {
+      text-shadow: 0.025em 0.25em 0.08em rgba(0, 0, 0, 0.55);
+    }
+
+    /* Specific button sizing variants */
+    .nav-right-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .wrap-banner-trigger {
+      --btn-font-size: 0.95rem;
+      --btn-radius: 999vw;
+    }
+
+    .wrap-banner-trigger .code2-btn span {
+      padding-inline: 1.35em;
+      padding-block: 0.72em;
+      letter-spacing: 0.02em;
+    }
+
+    .wrap-hero-pill {
+      --btn-font-size: clamp(1rem, 1.35vw, 1.25rem);
+      --btn-radius: 999vw;
+    }
+
+    .wrap-hero-pill .code2-btn span {
+      font-family: "AnuratiWeb", "Anurati", sans-serif;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding-inline: 2.2em;
+      padding-block: 0.95em;
+    }
+
+    /* Windows 11 Style Left Taskbar Rounded-Square Buttons */
+    .taskbar-item-wrap {
+      --btn-font-size: 0.92rem;
+      --btn-radius: 16px;
+      position: relative;
+      border-radius: 16px;
+      opacity: 0;
+      transform: translateX(-20px) scale(0.86);
+    }
+
+    .taskbar-square-btn {
+      width: 56px;
+      height: 56px;
+    }
+
+    .taskbar-square-btn span {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      font-family: "AnuratiWeb", "Anurati", sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Outlined active state with the same rounded-square shape */
+    .taskbar-item-wrap.is-active {
+      outline: 2.5px solid rgba(255, 255, 255, 0.95);
+      outline-offset: 4px;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+    }
+
+    .taskbar-item-wrap.is-active .taskbar-square-btn {
+      background: linear-gradient(
+        -75deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.36),
+        rgba(255, 255, 255, 0.16)
+      );
+    }
+
+    /* Large Code 2 Button under Description */
+    .wrap-version-launch {
+      --btn-font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+      --btn-radius: 999vw;
+    }
+
+    .wrap-version-launch .code2-btn span {
+      font-family: "AnuratiWeb", "Anurati", sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding-inline: 2.5em;
+      padding-block: 1.05em;
+    }
+
+    .minimal-arrow {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    [aria-expanded="true"] .minimal-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* --- CODE 1 LIQUID GOO DROP-DOWN --- */
+    .explore-cluster {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .goo-dropdown {
       position: relative;
       width: 320px;
@@ -636,7 +739,7 @@
       right: 0;
       width: 260px;
       margin-top: 0;
-      z-index: 60;
+      z-index: 70;
     }
 
     .goo-items {
@@ -651,6 +754,8 @@
       width: 280px;
       padding: 15px 26px;
       border-radius: 9999px;
+      border: 2px solid rgba(232, 228, 214, 0.88);
+      cursor: pointer;
       text-decoration: none;
       text-align: center;
       font-family: "AnuratiWeb", "Anurati", sans-serif;
@@ -663,7 +768,6 @@
         rgba(46, 51, 62, 0.96) 0%,
         rgba(20, 23, 30, 0.98) 100%
       );
-      border: 2px solid rgba(232, 228, 214, 0.88);
       box-shadow:
         inset 0 2px 1px rgba(255, 255, 255, 0.35),
         0 8px 18px rgba(0, 0, 0, 0.75);
@@ -698,6 +802,96 @@
       transform: translateY(-2px) scale(1.03);
     }
 
+    /* --- MAIN STAGE & VERSION DETAIL STAGE --- */
+    .main-viewport {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      min-height: 100vh;
+      padding-top: var(--rail-size);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: padding-left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding-top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.mode-version .main-viewport {
+      padding-top: 0;
+      padding-left: var(--rail-size);
+    }
+
+    .hero-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px 120px;
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+
+    .hero-stage.is-hidden {
+      display: none;
+    }
+
+    .hero-title {
+      font-family: "AnuratiWeb", "Anurati", sans-serif;
+      font-size: clamp(1.65rem, 3.8vw, 3.4rem);
+      line-height: 1.38;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      max-width: 1060px;
+      margin-bottom: 52px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .version-stage {
+      display: none;
+      width: 100%;
+      max-width: 920px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 32px;
+    }
+
+    .version-stage.is-visible {
+      display: flex;
+    }
+
+    .ltr-reveal {
+      opacity: 0;
+      transform: translateX(-34px);
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .version-hero-title {
+      font-family: "RostexWeb", "Rostex", sans-serif;
+      font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      line-height: 1.1;
+      margin-bottom: 22px;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .version-description {
+      font-family: "SFProWeb", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 640px;
+      margin-bottom: 44px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -711,33 +905,33 @@
     }
 
     @media (max-width: 640px) {
-      .top-banner {
-        padding: 6px 14px 6px 6px;
+      :root {
+        --rail-size: 68px;
       }
       .logo-box {
         width: 56px;
         height: 56px;
       }
-      .nav-glass-trigger {
-        padding: 10px 16px;
-        font-size: 0.85rem;
+      .top-banner-inner {
+        padding: 6px 14px 6px calc(var(--rail-size) + 6px);
       }
-      .glass-pill-btn {
-        padding: 14px 30px;
+      .taskbar-square-btn {
+        width: 46px;
+        height: 46px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Automatically Changing Ambient Gradient Layer -->
+  <!-- Automatically Changing Full-Spectrum Gradient Layer -->
   <div class="bg-animated-gradient" aria-hidden="true"></div>
 
   <!-- Dotted Grid SVG -->
   <svg class="bg-grid-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="dottedGrid" width="30" height="30" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.08)" />
+        <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.15)" />
       </pattern>
     </defs>
     <rect width="100%" height="100%" fill="url(#dottedGrid)" />
@@ -770,130 +964,394 @@
     </defs>
   </svg>
 
-  <!-- TOP BANNER -->
-  <header class="top-banner">
-    <a href="#" class="brand-left">
-      <div class="logo-box">
-        <img src="lvplus.png" alt="Levian AI Plus" class="brand-logo" />
-      </div>
-      <span class="brand-title">LEVIAN AI PLUS</span>
-    </a>
+  <!-- PERSISTENT TOP-LEFT LOGO SQUARE -->
+  <a href="#" class="corner-logo-anchor" id="logoHomeBtn" title="Return to LEVIAN AI PLUS Home">
+    <div class="logo-box">
+      <img src="lvplus.png" alt="LEVIAN AI PLUS" class="brand-logo" />
+    </div>
+  </a>
 
-    <div class="nav-right-wrap">
-      <button
-        type="button"
-        class="nav-glass-trigger"
-        id="bannerExploreBtn"
-        aria-expanded="false"
-        aria-controls="bannerGooDropdown"
-      >
-        <span>Explore versions</span>
-        <svg class="minimal-arrow" viewBox="0 0 24 24">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </button>
+  <!-- MORPHING RIBBON (Top Banner <-> Left Vertical Taskbar) -->
+  <aside class="ribbon-shell" id="ribbonShell">
+    <div class="top-banner-inner" id="topBannerInner">
+      <a href="#" class="brand-title" id="brandTitleHome">LEVIAN AI PLUS</a>
 
-      <div class="goo-dropdown goo-dropdown--top" id="bannerGooDropdown">
-        <div class="goo-items" id="bannerVersionItems"></div>
+      <div class="nav-right-wrap">
+        <div class="button-wrap wrap-banner-trigger">
+          <button
+            type="button"
+            class="code2-btn"
+            id="bannerExploreBtn"
+            aria-expanded="false"
+            aria-controls="bannerGooDropdown"
+          >
+            <span>
+              <span>Explore versions</span>
+              <svg class="minimal-arrow" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+          </button>
+          <div class="button-shadow"></div>
+        </div>
+
+        <div class="goo-dropdown goo-dropdown--top" id="bannerGooDropdown">
+          <div class="goo-items" id="bannerVersionItems"></div>
+        </div>
       </div>
     </div>
-  </header>
 
-  <!-- MAIN CENTER STAGE -->
-  <main class="hero-stage">
-    <h1 class="hero-title">
-      WE'VE BEEN IMPROVING OVER THE DECADES. COME AND EXPLORE OUR HISTORY WITH US
-    </h1>
+    <nav class="left-taskbar-inner" id="leftTaskbarInner" aria-label="Version Taskbar">
+      <div class="taskbar-dock" id="taskbarDock"></div>
+    </nav>
+  </aside>
 
-    <div class="explore-cluster">
-      <div class="button-wrap">
-        <button
-          type="button"
-          class="glass-pill-btn"
-          id="heroExploreBtn"
-          aria-expanded="false"
-          aria-controls="heroGooDropdown"
+  <!-- MAIN VIEWPORT -->
+  <main class="main-viewport">
+    <section class="hero-stage" id="heroStage">
+      <h1 class="hero-title">
+        WE'VE BEEN IMPROVING OVER THE DECADES. COME AND EXPLORE OUR HISTORY WITH US
+      </h1>
+
+      <div class="explore-cluster">
+        <div class="button-wrap wrap-hero-pill">
+          <button
+            type="button"
+            class="code2-btn"
+            id="heroExploreBtn"
+            aria-expanded="false"
+            aria-controls="heroGooDropdown"
+          >
+            <span>
+              <span>Explore Versions</span>
+              <svg class="minimal-arrow" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+          </button>
+          <div class="button-shadow"></div>
+        </div>
+
+        <div class="goo-dropdown" id="heroGooDropdown">
+          <div class="goo-items" id="heroVersionItems"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="version-stage" id="versionStage" aria-live="polite">
+      <h1 class="version-hero-title ltr-reveal" id="versionHeroTitle">VERSION 1</h1>
+      <p class="version-description ltr-reveal" id="versionDescription">
+        The very first version. Not the best but it's a start.
+      </p>
+
+      <div class="button-wrap wrap-version-launch ltr-reveal" id="versionLaunchWrap">
+        <a
+          href="LevianV1.html"
+          class="code2-btn"
+          id="versionLaunchBtn"
         >
-          <span>
-            <span>Explore Versions</span>
-            <svg class="minimal-arrow" viewBox="0 0 24 24">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
+          <span id="versionLaunchLabel">LAUNCH VERSION 1</span>
+        </a>
         <div class="button-shadow"></div>
       </div>
-
-      <div class="goo-dropdown" id="heroGooDropdown">
-        <div class="goo-items" id="heroVersionItems"></div>
-      </div>
-    </div>
+    </section>
   </main>
 
   <script type="module">
     import gsap from "https://esm.sh/gsap@3.13.0";
 
-    // =========================================================================
-    // HOT-SWAPPABLE VERSIONS: Add, edit, or reorder entries here anytime
-    // =========================================================================
     const VERSIONS = [
-      { label: "Levian AI V1", href: "LevianV1.html" },
-      { label: "LEVIAN AI V2", href: "LevianV2.html" }
-      // { label: "LEVIAN AI V3", href: "LevianV3.html" },
+      {
+        id: "v1",
+        shortLabel: "V1",
+        dropdownLabel: "Levian AI V1",
+        heroTitle: "VERSION 1",
+        description: "The very first version. Not the best but it's a start.",
+        launchText: "LAUNCH VERSION 1",
+        href: "LevianV1.html"
+      },
+      {
+        id: "v2",
+        shortLabel: "V2",
+        dropdownLabel: "LEVIAN AI V2",
+        heroTitle: "VERSION 2",
+        description: "Improvements. Looks clean but we can do better.",
+        launchText: "LAUNCH VERSION 2",
+        href: "LevianV2.html"
+      }
     ];
 
-    const gooConfig = {
-      deviation: 8,
-      alpha: 18
-    };
+    gsap.set("#gooBlur", { attr: { stdDeviation: 8 } });
+    gsap.set("#gooMatrix", {
+      attr: {
+        values: `
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          0 0 0 18 -8
+        `
+      }
+    });
 
-    function syncGooFilter() {
-      gsap.set("#gooBlur", { attr: { stdDeviation: gooConfig.deviation } });
-      gsap.set("#gooMatrix", {
-        attr: {
-          values: `
-            1 0 0 0 0
-            0 1 0 0 0
-            0 0 1 0 0
-            0 0 0 ${gooConfig.alpha} -8
-          `
-        }
-      });
-    }
+    const ribbonShell = document.getElementById("ribbonShell");
+    const topBannerInner = document.getElementById("topBannerInner");
+    const leftTaskbarInner = document.getElementById("leftTaskbarInner");
+    const taskbarDock = document.getElementById("taskbarDock");
 
-    syncGooFilter();
-
-    function renderVersionButtons() {
-      const targets = [
-        document.getElementById("heroVersionItems"),
-        document.getElementById("bannerVersionItems")
-      ];
-
-      targets.forEach((container) => {
-        container.innerHTML = "";
-        VERSIONS.forEach((item, idx) => {
-          const a = document.createElement("a");
-          a.className = "wog-drop-btn";
-          a.href = item.href;
-          a.textContent = item.label;
-          a.style.setProperty("--idx", idx);
-          container.appendChild(a);
-        });
-      });
-    }
-
-    renderVersionButtons();
+    const heroStage = document.getElementById("heroStage");
+    const versionStage = document.getElementById("versionStage");
+    const versionHeroTitle = document.getElementById("versionHeroTitle");
+    const versionDescription = document.getElementById("versionDescription");
+    const versionLaunchBtn = document.getElementById("versionLaunchBtn");
+    const versionLaunchLabel = document.getElementById("versionLaunchLabel");
 
     const heroBtn = document.getElementById("heroExploreBtn");
     const heroDrop = document.getElementById("heroGooDropdown");
-
     const bannerBtn = document.getElementById("bannerExploreBtn");
     const bannerDrop = document.getElementById("bannerGooDropdown");
+
+    let activeVersionId = null;
+    let isTaskbarMode = false;
+    let isTransitioning = false;
 
     function setDropdown(btn, drop, open) {
       btn.setAttribute("aria-expanded", String(open));
       drop.classList.toggle("is-open", open);
     }
+
+    function closeAllDropdowns() {
+      setDropdown(heroBtn, heroDrop, false);
+      setDropdown(bannerBtn, bannerDrop, false);
+    }
+
+    function buildMenus() {
+      const dropdownTargets = [
+        document.getElementById("heroVersionItems"),
+        document.getElementById("bannerVersionItems")
+      ];
+
+      dropdownTargets.forEach((container) => {
+        container.innerHTML = "";
+        VERSIONS.forEach((ver, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "wog-drop-btn";
+          btn.textContent = ver.dropdownLabel;
+          btn.style.setProperty("--idx", idx);
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectVersion(ver.id);
+          });
+          container.appendChild(btn);
+        });
+      });
+
+      taskbarDock.innerHTML = "";
+      VERSIONS.forEach((ver) => {
+        const wrap = document.createElement("div");
+        wrap.className = "button-wrap taskbar-item-wrap";
+        wrap.dataset.versionId = ver.id;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "code2-btn taskbar-square-btn";
+        btn.setAttribute("aria-label", ver.heroTitle);
+
+        const span = document.createElement("span");
+        span.textContent = ver.shortLabel;
+
+        const shadow = document.createElement("div");
+        shadow.className = "button-shadow";
+
+        btn.appendChild(span);
+        wrap.appendChild(btn);
+        wrap.appendChild(shadow);
+
+        btn.addEventListener("click", () => {
+          selectVersion(ver.id);
+        });
+
+        taskbarDock.appendChild(wrap);
+      });
+    }
+
+    buildMenus();
+
+    function updateTaskbarHighlight(versionId) {
+      document.querySelectorAll(".taskbar-item-wrap").forEach((el) => {
+        el.classList.toggle("is-active", el.dataset.versionId === versionId);
+      });
+    }
+
+    function animateVersionContentIn(ver) {
+      versionHeroTitle.textContent = ver.heroTitle;
+      versionDescription.textContent = ver.description;
+      versionLaunchBtn.href = ver.href;
+      versionLaunchLabel.textContent = ver.launchText;
+
+      const revealEls = versionStage.querySelectorAll(".ltr-reveal");
+      gsap.killTweensOf(revealEls);
+      gsap.set(revealEls, {
+        opacity: 0,
+        x: -36,
+        clipPath: "inset(0 100% 0 0)"
+      });
+
+      gsap.to(revealEls, {
+        opacity: 1,
+        x: 0,
+        clipPath: "inset(0 0% 0 0)",
+        duration: 0.65,
+        stagger: 0.11,
+        ease: "power3.out"
+      });
+    }
+
+    function selectVersion(versionId) {
+      const ver = VERSIONS.find((v) => v.id === versionId);
+      if (!ver || isTransitioning) return;
+
+      closeAllDropdowns();
+      activeVersionId = versionId;
+      updateTaskbarHighlight(versionId);
+
+      if (isTaskbarMode) {
+        animateVersionContentIn(ver);
+        return;
+      }
+
+      isTransitioning = true;
+      const railSize = getComputedStyle(document.documentElement)
+        .getPropertyValue("--rail-size")
+        .trim() || "84px";
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          isTaskbarMode = true;
+          isTransitioning = false;
+        }
+      });
+
+      tl.add(() => {
+        topBannerInner.classList.add("is-wiped");
+      })
+        .to(
+          heroStage,
+          {
+            opacity: 0,
+            y: -14,
+            duration: 0.24,
+            ease: "power2.in"
+          },
+          0
+        )
+        .to(
+          ribbonShell,
+          {
+            width: railSize,
+            duration: 0.42,
+            ease: "power3.inOut"
+          },
+          0.16
+        )
+        .add(() => {
+          topBannerInner.classList.add("is-hidden");
+          heroStage.classList.add("is-hidden");
+          document.body.classList.add("mode-version");
+          ribbonShell.classList.add("is-vertical");
+          leftTaskbarInner.classList.add("is-visible");
+          versionStage.classList.add("is-visible");
+        })
+        .to(ribbonShell, {
+          height: "100vh",
+          duration: 0.46,
+          ease: "power3.out"
+        })
+        .to(
+          ".taskbar-item-wrap",
+          {
+            opacity: 1,
+            x: 0,
+            scale: 1,
+            duration: 0.36,
+            stagger: 0.08,
+            ease: "back.out(1.6)"
+          },
+          "-=0.22"
+        )
+        .add(() => {
+          animateVersionContentIn(ver);
+        }, "-=0.18");
+    }
+
+    function returnHome(e) {
+      if (e) e.preventDefault();
+      closeAllDropdowns();
+      if (!isTaskbarMode || isTransitioning) return;
+
+      isTransitioning = true;
+      activeVersionId = null;
+      updateTaskbarHighlight(null);
+
+      const railSize = getComputedStyle(document.documentElement)
+        .getPropertyValue("--rail-size")
+        .trim() || "84px";
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          isTaskbarMode = false;
+          isTransitioning = false;
+          gsap.set(ribbonShell, { clearProps: "width,height" });
+        }
+      });
+
+      tl.to(".taskbar-item-wrap", {
+        opacity: 0,
+        x: -16,
+        scale: 0.85,
+        duration: 0.2,
+        stagger: 0.04
+      })
+        .to(
+          versionStage,
+          {
+            opacity: 0,
+            duration: 0.2
+          },
+          0
+        )
+        .to(ribbonShell, {
+          height: railSize,
+          duration: 0.38,
+          ease: "power3.inOut"
+        })
+        .add(() => {
+          leftTaskbarInner.classList.remove("is-visible");
+          versionStage.classList.remove("is-visible");
+          gsap.set(versionStage, { clearProps: "opacity" });
+          ribbonShell.classList.remove("is-vertical");
+          document.body.classList.remove("mode-version");
+          topBannerInner.classList.remove("is-hidden");
+          heroStage.classList.remove("is-hidden");
+        })
+        .to(ribbonShell, {
+          width: "100vw",
+          duration: 0.44,
+          ease: "power3.out"
+        })
+        .add(() => {
+          topBannerInner.classList.remove("is-wiped");
+        }, "-=0.2")
+        .fromTo(
+          heroStage,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+          "-=0.2"
+        );
+    }
+
+    document.getElementById("logoHomeBtn").addEventListener("click", returnHome);
+    document.getElementById("brandTitleHome").addEventListener("click", returnHome);
 
     heroBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -910,8 +1368,7 @@
     });
 
     document.addEventListener("click", () => {
-      setDropdown(heroBtn, heroDrop, false);
-      setDropdown(bannerBtn, bannerDrop, false);
+      closeAllDropdowns();
     });
   </script>
 </body>
