@@ -5,28 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEVIAN AI PLUS</title>
   <style>
-    /* --- CUSTOM FONTS (Supports both .otf and .ttf automatically) --- */
- 
+    /* --- CUSTOM FONTS (Web-served first, supports both .otf and .ttf) --- */
     @font-face {
-  font-family: "RostexWeb";
-  src: url("./rostex.otf") format("opentype"),
-       url("./rostex.ttf") format("truetype");
-  font-display: swap;
-}
+      font-family: "RostexWeb";
+      src: url("./rostex.otf") format("opentype"),
+           url("./rostex.ttf") format("truetype");
+      font-display: swap;
+    }
 
-@font-face {
-  font-family: "InterphasesProWeb";
-  src: url("./interphasespro.ttf") format("truetype"),
-       url("./interphasespro.otf") format("opentype");
-  font-display: swap;
-}
+    @font-face {
+      font-family: "InterphasesProWeb";
+      src: url("./interphasespro.ttf") format("truetype"),
+           url("./interphasespro.otf") format("opentype");
+      font-display: swap;
+    }
 
-@font-face {
-  font-family: "AnuratiWeb";
-  src: url("./anurati.otf") format("opentype"),
-       url("./anurati.ttf") format("truetype");
-  font-display: swap;
-}
+    @font-face {
+      font-family: "AnuratiWeb";
+      src: url("./anurati.otf") format("opentype"),
+           url("./anurati.ttf") format("truetype");
+      font-display: swap;
+    }
 
     /* --- CODE 2 CONIC ANGLE PROPERTIES --- */
     @property --angle-1 {
@@ -39,6 +38,43 @@
       syntax: "<angle>";
       inherits: false;
       initial-value: -45deg;
+    }
+
+    /* --- ANIMATED BACKGROUND GRADIENT PROPERTIES --- */
+    @property --grad-hue-1 {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 215deg;
+    }
+
+    @property --grad-hue-2 {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 275deg;
+    }
+
+    @property --grad-x1 {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 20%;
+    }
+
+    @property --grad-y1 {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 25%;
+    }
+
+    @property --grad-x2 {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 80%;
+    }
+
+    @property --grad-y2 {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 75%;
     }
 
     :root {
@@ -83,7 +119,7 @@
     body {
       min-height: 100vh;
       width: 100%;
-      background-color: #000000;
+      background-color: #030306;
       color: var(--text-white);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -96,51 +132,128 @@
       position: relative;
     }
 
-    /* Subtle dotted grid backdrop */
+    /* --- AUTOMATICALLY CHANGING AMBIENT GRADIENT LAYER --- */
+    .bg-animated-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at var(--grad-x1) var(--grad-y1),
+          hsla(var(--grad-hue-1), 85%, 45%, 0.34) 0%,
+          transparent 55%
+        ),
+        radial-gradient(
+          circle at var(--grad-x2) var(--grad-y2),
+          hsla(var(--grad-hue-2), 80%, 42%, 0.30) 0%,
+          transparent 58%
+        ),
+        radial-gradient(
+          circle at 50% 50%,
+          hsla(calc(var(--grad-hue-1) + 45deg), 70%, 18%, 0.45) 0%,
+          #030306 85%
+        );
+      animation: ambientGradientShift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientGradientShift {
+      0% {
+        --grad-hue-1: 210deg;
+        --grad-hue-2: 275deg;
+        --grad-x1: 18%;
+        --grad-y1: 22%;
+        --grad-x2: 82%;
+        --grad-y2: 78%;
+      }
+      33% {
+        --grad-hue-1: 265deg;
+        --grad-hue-2: 190deg;
+        --grad-x1: 72%;
+        --grad-y1: 28%;
+        --grad-x2: 25%;
+        --grad-y2: 70%;
+      }
+      66% {
+        --grad-hue-1: 185deg;
+        --grad-hue-2: 315deg;
+        --grad-x1: 65%;
+        --grad-y1: 75%;
+        --grad-x2: 30%;
+        --grad-y2: 20%;
+      }
+      100% {
+        --grad-hue-1: 295deg;
+        --grad-hue-2: 220deg;
+        --grad-x1: 24%;
+        --grad-y1: 68%;
+        --grad-x2: 78%;
+        --grad-y2: 26%;
+      }
+    }
+
+    /* Subtle dotted grid backdrop above the shifting gradient */
     .bg-grid-svg {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
     }
 
     /* --- TOP BANNER --- */
-.top-banner {
-  min-height: 84px;
-  padding: 6px 28px 6px 8px; /* Tight left padding so the invisible box sits right before the edge */
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      min-height: 84px;
+      padding: 6px 28px 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(10, 10, 14, 0.45);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
 
-.brand-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-decoration: none;
-  color: var(--text-white);
-  flex-shrink: 0;
-}
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-white);
+      flex-shrink: 0;
+    }
 
-.logo-box {
-  width: 72px; /* Invisible box size */
-  height: 72px; /* Matches banner height minus tiny edge margin */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent; /* Invisible box */
-  flex-shrink: 0;
-}
+    .logo-box {
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      flex-shrink: 0;
+    }
 
-.brand-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* Fits 1024x1024 cleanly inside the invisible box */
-  display: block;
-}
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: "RostexWeb", "Rostex", sans-serif;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      line-height: 1;
+    }
 
     /* --- TOP-RIGHT CLICKABLE LIQUID GLASS BANNER SECTION --- */
     .nav-right-wrap {
@@ -161,7 +274,7 @@
       gap: 10px;
       padding: 12px 22px;
       border-radius: 999vw;
-      font-family: "InterphasesPro", sans-serif;
+      font-family: "InterphasesProWeb", "InterphasesPro", sans-serif;
       font-size: 0.95rem;
       letter-spacing: 0.04em;
       color: var(--text-white);
@@ -176,8 +289,8 @@
         inset 0 -0.12em 0.15em rgba(255, 255, 255, 0.45),
         0 6px 20px rgba(0, 0, 0, 0.65),
         0 0 0.1em 0.18em inset rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       transition: all var(--anim--hover-time) var(--anim--hover-ease);
       user-select: none;
     }
@@ -246,7 +359,7 @@
     }
 
     .hero-title {
-      font-family: "Anurati", sans-serif;
+      font-family: "AnuratiWeb", "Anurati", sans-serif;
       font-size: clamp(1.65rem, 3.8vw, 3.4rem);
       line-height: 1.38;
       letter-spacing: 0.14em;
@@ -254,9 +367,10 @@
       color: var(--text-white);
       max-width: 1060px;
       margin-bottom: 52px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
     }
 
-    /* --- LIQUID GLASS PILL BUTTON (Flat top & bottom, rounded sides via capsule radius) --- */
+    /* --- LIQUID GLASS PILL BUTTON --- */
     .explore-cluster {
       position: relative;
       display: flex;
@@ -325,28 +439,28 @@
       justify-content: center;
       background: linear-gradient(
         -75deg,
-        rgba(255, 255, 255, 0.07),
-        rgba(255, 255, 255, 0.22),
-        rgba(255, 255, 255, 0.07)
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.24),
+        rgba(255, 255, 255, 0.08)
       );
       box-shadow:
-        inset 0 2px 2px rgba(255, 255, 255, 0.14),
+        inset 0 2px 2px rgba(255, 255, 255, 0.16),
         inset 0 -3px 5px rgba(255, 255, 255, 0.55),
-        0 10px 24px rgba(0, 0, 0, 0.75),
+        0 10px 24px rgba(0, 0, 0, 0.65),
         0 0 2px 4px inset rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px) saturate(150%);
-      -webkit-backdrop-filter: blur(8px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
       transition: all var(--anim--hover-time) var(--anim--hover-ease);
     }
 
     .glass-pill-btn:hover {
       transform: scale(0.975);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(4px) saturate(180%);
+      -webkit-backdrop-filter: blur(4px) saturate(180%);
       box-shadow:
         inset 0 2px 2px rgba(255, 255, 255, 0.18),
         inset 0 -3px 6px rgba(255, 255, 255, 0.72),
-        0 8px 28px rgba(255, 255, 255, 0.14),
+        0 8px 28px rgba(255, 255, 255, 0.16),
         0 0 2px 3px inset rgba(255, 255, 255, 0.35);
     }
 
@@ -356,7 +470,7 @@
       align-items: center;
       gap: 12px;
       user-select: none;
-      font-family: "Anurati", sans-serif;
+      font-family: "AnuratiWeb", "Anurati", sans-serif;
       font-size: clamp(0.95rem, 1.35vw, 1.15rem);
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -477,7 +591,7 @@
       border-radius: 9999px;
       text-decoration: none;
       text-align: center;
-      font-family: "Anurati", sans-serif;
+      font-family: "AnuratiWeb", "Anurati", sans-serif;
       font-size: 0.96rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -536,7 +650,11 @@
 
     @media (max-width: 640px) {
       .top-banner {
-        padding: 12px 16px;
+        padding: 6px 14px 6px 6px;
+      }
+      .logo-box {
+        width: 56px;
+        height: 56px;
       }
       .nav-glass-trigger {
         padding: 10px 16px;
@@ -549,6 +667,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Automatically Changing Ambient Gradient Layer -->
+  <div class="bg-animated-gradient" aria-hidden="true"></div>
 
   <!-- Dotted Grid SVG -->
   <svg class="bg-grid-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -590,7 +711,9 @@
   <!-- TOP BANNER -->
   <header class="top-banner">
     <a href="#" class="brand-left">
-      <img src="lvplus.png" alt="Levian AI Plus" class="brand-logo" />
+      <div class="logo-box">
+        <img src="lvplus.png" alt="Levian AI Plus" class="brand-logo" />
+      </div>
       <span class="brand-title">LEVIAN AI PLUS</span>
     </a>
 
