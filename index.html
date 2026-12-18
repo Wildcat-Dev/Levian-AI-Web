@@ -1709,55 +1709,76 @@
             renderHistorySidebar();
         }
 
-        function renderHistorySidebar() {
-            historyList.innerHTML = '';
-            sessions.forEach(session => {
-                const isActive = session.id === activeSessionId ? 'active' : '';
-                const item = document.createElement('div');
-                item.className = `c2-btn history-item ${isActive}`;
-                item.innerHTML = `
-                    <span class="c2-label">
-                        <span class="history-item-title" onclick="loadSession('${session.id}')" title="${escapeHtml(session.title)}">${escapeHtml(session.title)}</span>
-                        <button type="button" class="c2-btn delete-btn" onclick="deleteSession('${session.id}', event)" title="Delete"><span class="c2-label">✕</span></button>
-                    </span>
-                `;
-                historyList.appendChild(item);
-            });
-            if (googleUser) {
-                document.getElementById('statSavedChats').textContent = sessions.length;
-            }
+      function renderHistorySidebar() {
+    historyList.innerHTML = '';
+    sessions.forEach(session => {
+        const isActive = String(session.id) === String(activeSessionId) ? 'active' : '';
+        const item = document.createElement('div');
+        item.className = `c2-btn history-item ${isActive}`;
+        item.style.cursor = 'pointer';
+
+        const label = document.createElement('span');
+        label.className = 'c2-label';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'history-item-title';
+        titleSpan.title = session.title || 'Untitled Chat';
+        titleSpan.textContent = session.title || 'Untitled Chat';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'c2-btn delete-btn';
+        delBtn.title = 'Delete';
+        delBtn.innerHTML = '<span class="c2-label">✕</span>';
+        delBtn.addEventListener('click', (event) => deleteSession(session.id, event));
+
+        label.appendChild(titleSpan);
+        label.appendChild(delBtn);
+        item.appendChild(label);
+
+        item.addEventListener('click', () => loadSession(session.id));
+        historyList.appendChild(item);
+    });
+
+    if (googleUser) {
+        document.getElementById('statSavedChats').textContent = sessions.length;
+    }
+}
+
+function loadSession(id) {
+    const session = sessions.find(s => String(s.id) === String(id));
+    if (!session) return;
+
+    activeSessionId = session.id;
+    stream.innerHTML = '';
+    body.classList.add('chat-active');
+    body.classList.remove('rgb-burst');
+
+    const history = Array.isArray(session.history) ? session.history : [];
+    history.forEach(msg => {
+        const text = msg?.parts?.[0]?.text;
+        if (typeof text !== 'string') return;
+        if (msg.role === 'user' && text.startsWith("System instruction:")) return;
+        if (msg.role === 'model' && text === "Understood.") return;
+
+        if (msg.role === 'user') {
+            stream.innerHTML += `
+                <div class="msg-wrapper user-wrapper">
+                    <div class="msg user">${formatMarkdown(text)}</div>
+                </div>`;
+        } else {
+            stream.innerHTML += `
+                <div class="msg-wrapper">
+                    <img src="LEVIANICON.png" class="ai-avatar" alt="L">
+                    <div class="msg ai">${formatMarkdown(text)}</div>
+                </div>`;
         }
+    });
 
-        function loadSession(id) {
-            activeSessionId = id;
-            const session = sessions.find(s => s.id === id);
-            if (!session) return;
-
-            stream.innerHTML = '';
-            body.classList.add('chat-active');
-            body.classList.remove('rgb-burst');
-
-            session.history.forEach(msg => {
-                if (msg.role === 'user' && msg.parts[0].text.startsWith("System instruction:")) return;
-                if (msg.role === 'model' && msg.parts[0].text === "Understood.") return;
-
-                if (msg.role === 'user') {
-                    stream.innerHTML += `
-                        <div class="msg-wrapper user-wrapper">
-                            <div class="msg user">${formatMarkdown(msg.parts[0].text)}</div>
-                        </div>`;
-                } else {
-                    stream.innerHTML += `
-                        <div class="msg-wrapper">
-                            <img src="LEVIANICON.png" class="ai-avatar" alt="L">
-                            <div class="msg ai">${formatMarkdown(msg.parts[0].text)}</div>
-                        </div>`;
-                }
-            });
-
-            stream.scrollTop = stream.scrollHeight;
-            renderHistorySidebar();
-        }
+    document.getElementById('sidebar')?.classList.remove('open');
+    stream.scrollTop = stream.scrollHeight;
+    renderHistorySidebar();
+}
 
         function deleteSession(id, event) {
             event.stopPropagation();
