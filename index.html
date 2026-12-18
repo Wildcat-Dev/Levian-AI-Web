@@ -213,7 +213,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Ambient Liquid Refraction Orbs */
         .liquid-ambient {
             position: fixed;
             inset: 0;
@@ -264,7 +263,6 @@
                 0 12px 32px rgba(0, 0, 0, 0.28);
         }
 
-        /* --- LIQUID GLASS BUTTON SYSTEM (PILL + BEVEL + REFRACTION/FROST) --- */
         .c2-btn {
             --border-width: clamp(1px, 0.08rem, 2.5px);
             position: relative;
@@ -353,14 +351,6 @@
             box-shadow: inset 0 0 0 calc(var(--border-width) / 2) rgba(255, 255, 255, 0.5);
         }
 
-        @media (hover: none) and (pointer: coarse) {
-            .c2-btn::after,
-            .c2-btn:hover::after,
-            .c2-btn:active::after {
-                --angle-1: -75deg;
-            }
-        }
-
         .c2-btn > .c2-label {
             position: relative;
             z-index: 2;
@@ -372,60 +362,6 @@
             justify-content: center;
             gap: 8px;
             text-shadow: 0 0.14em 0.05em rgba(0, 0, 0, 0.16);
-            transition:
-                all var(--anim--hover-time) var(--anim--hover-ease),
-                --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
-        }
-
-        .c2-btn:hover > .c2-label {
-            text-shadow: 0.025em 0.025em 0.025em rgba(0, 0, 0, 0.18);
-        }
-
-        .c2-btn:active > .c2-label {
-            text-shadow: 0.025em 0.2em 0.05em rgba(0, 0, 0, 0.18);
-        }
-
-        .c2-btn > .c2-label::after {
-            content: "";
-            display: block;
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            box-sizing: border-box;
-            border-radius: inherit;
-            overflow: clip;
-            background: linear-gradient(
-                var(--angle-2),
-                rgba(255, 255, 255, 0) 8%,
-                var(--c2-sheen) 48%,
-                rgba(255, 255, 255, 0) 92%
-            );
-            opacity: 0;
-            z-index: 3;
-            mix-blend-mode: screen;
-            pointer-events: none;
-            transition:
-                opacity calc(var(--anim--hover-time) * 0.8) var(--anim--hover-ease),
-                --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
-        }
-
-        .c2-btn:hover > .c2-label::after {
-            opacity: 0.65;
-            --angle-2: -32deg;
-        }
-
-        .c2-btn:active > .c2-label::after {
-            opacity: 1;
-            --angle-2: -15deg;
-        }
-
-        @media (hover: none) and (pointer: coarse) {
-            .c2-btn > .c2-label::after,
-            .c2-btn:active > .c2-label::after {
-                --angle-2: -45deg;
-                opacity: 0.85;
-            }
         }
 
         /* --- GOO VERSION DROPUP --- */
@@ -456,9 +392,7 @@
             opacity: 0;
             filter: url(#goo);
             z-index: 1;
-            transition:
-                opacity 240ms ease,
-                transform 480ms var(--goo-ease);
+            transition: opacity 240ms ease, transform 480ms var(--goo-ease);
         }
 
         .goo-version-picker.open .goo-gooey-layer {
@@ -488,19 +422,13 @@
             backdrop-filter: blur(22px) saturate(175%);
             -webkit-backdrop-filter: blur(22px) saturate(175%);
             border: 1px solid var(--glass-border);
-            box-shadow:
-                inset 0 1px 1px var(--glass-rim),
-                inset 0 -1px 2px rgba(255, 255, 255, 0.12),
-                0 14px 34px rgba(0, 0, 0, 0.45);
             display: flex;
             flex-direction: column;
             gap: 6px;
             opacity: 0;
             pointer-events: none;
             z-index: 3;
-            transition:
-                opacity 240ms ease,
-                transform 460ms var(--goo-ease);
+            transition: opacity 240ms ease, transform 460ms var(--goo-ease);
         }
 
         .goo-version-picker.open .goo-dropup-tray {
@@ -515,24 +443,11 @@
             font-size: 12px;
             border-radius: 14px;
             justify-content: flex-start;
-            transition:
-                transform 360ms var(--goo-ease),
-                color 220ms ease,
-                box-shadow 250ms ease,
-                --angle-1 500ms ease,
-                --angle-2 calc(var(--anim--hover-time) * 1.25) var(--anim--hover-ease);
-        }
-
-        .goo-option-btn > .c2-label {
-            justify-content: flex-start;
         }
 
         .goo-option-btn.selected {
             color: var(--accent);
-            box-shadow:
-                inset 0 0.125em 0.125em rgba(255, 255, 255, 0.22),
-                inset 0 -0.125em 0.15em var(--accent),
-                0 0 12px var(--accent-glow);
+            box-shadow: inset 0 -0.125em 0.15em var(--accent), 0 0 12px var(--accent-glow);
         }
 
         .goo-trigger-btn {
@@ -549,14 +464,11 @@
             display: flex;
             flex-direction: column;
             border-right: 1px solid var(--glass-border);
-            border-top: none;
-            border-bottom: none;
-            border-left: none;
             border-radius: 0;
             z-index: 20;
             padding: 20px 15px;
             gap: 15px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.3s ease;
         }
 
         .sidebar-header {
@@ -567,49 +479,14 @@
             border-bottom: 1px solid var(--glass-border);
         }
 
-        .brand-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .brand-container { display: flex; align-items: center; gap: 12px; }
+        #top-left-logo { width: 32px; height: 32px; object-fit: contain; }
+        .brand-name { font-size: 15px; letter-spacing: 2px; }
 
-        #top-left-logo {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-            opacity: 0.95;
-            filter: drop-shadow(0 0 8px var(--accent-glow));
-        }
-
-        .brand-name {
-            font-size: 15px;
-            letter-spacing: 2px;
-        }
-
-        .profile-container {
-            position: relative;
-            cursor: pointer;
-        }
-
-        .profile-trigger {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            padding: 0;
-            overflow: hidden;
-        }
-
-        .profile-trigger img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .profile-default-icon {
-            width: 16px;
-            height: 16px;
-            fill: var(--text-muted);
-        }
+        .profile-container { position: relative; cursor: pointer; }
+        .profile-trigger { width: 34px; height: 34px; border-radius: 50%; padding: 0; overflow: hidden; }
+        .profile-trigger img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-default-icon { width: 16px; height: 16px; fill: var(--text-muted); }
 
         .profile-menu {
             position: absolute;
@@ -628,241 +505,38 @@
             transition: all var(--anim--hover-time) var(--anim--hover-ease);
         }
 
-        .profile-menu.active {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0) scale(1);
-        }
-
-        .profile-menu-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--glass-border);
-        }
-
-        .profile-menu-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            overflow: hidden;
-            background: var(--glass-hover);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
+        .profile-menu.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+        .profile-menu-header { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--glass-border); }
+        .profile-menu-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--glass-hover); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .profile-menu-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-menu-info { display: flex; flex-direction: column; overflow: hidden; }
+        .profile-menu-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .profile-menu-email { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .profile-stats { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-muted); background: var(--glass-hover); padding: 10px; border-radius: 12px; border: 1px solid var(--glass-border); }
+        .profile-stats span { color: var(--text-main); font-weight: 500; }
+        .remember-me-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+        .glass-btn, .profile-action-btn { padding: 10px 16px; font-size: 13px; width: 100%; }
+        .profile-action-btn.danger { color: #ff5c5c; }
+        .settings-btn > .c2-label { width: 100%; justify-content: flex-start; gap: 12px; }
+        .settings-icon-wrapper { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .settings-icon { width: 18px; height: 18px; object-fit: contain; transition: transform 0.4s ease; }
+        .glass-btn.settings-btn:hover .settings-icon { transform: rotate(90deg); }
 
-        .profile-menu-info {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
+        #history-list { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px; }
+        .history-item { padding: 10px 14px; font-size: 13px; color: var(--text-muted); width: 100%; justify-content: space-between; }
+        .history-item > .c2-label { width: 100%; justify-content: space-between; }
+        .history-item-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; cursor: pointer; }
+        .history-item.active { color: var(--text-main); box-shadow: inset 0 -0.125em 0.15em var(--accent), 0 0 14px var(--accent-glow); }
+        .delete-btn { width: 24px; height: 24px; padding: 0; font-size: 13px; color: #ff5c5c; flex-shrink: 0; }
+        .sidebar-footer { border-top: 1px solid var(--glass-border); padding-top: 15px; display: flex; flex-direction: column; gap: 10px; }
 
-        .profile-menu-name {
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        #main-content { flex-grow: 1; position: relative; z-index: 5; display: flex; flex-direction: column; }
+        #landing-ui { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease, transform 0.5s ease; z-index: 5; pointer-events: none; padding-bottom: 60px; }
+        #beta-text { font-size: 14px; letter-spacing: 5px; color: var(--accent); opacity: 0.9; margin-bottom: 20px; }
+        #hero-logo-center { width: 180px; height: 180px; object-fit: contain; margin-bottom: 20px; filter: drop-shadow(0 0 24px var(--accent-glow)); }
+        #hero-text { font-size: 24px; font-weight: 300; letter-spacing: 1px; color: var(--text-muted); }
+        body.chat-active #landing-ui { opacity: 0; transform: scale(0.95) translateY(-20px); pointer-events: none; }
 
-        .profile-menu-email {
-            font-size: 11px;
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .profile-stats {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--text-muted);
-            background: var(--glass-hover);
-            padding: 10px;
-            border-radius: 12px;
-            border: 1px solid var(--glass-border);
-        }
-
-        .profile-stats span {
-            color: var(--text-main);
-            font-weight: 500;
-        }
-
-        .remember-me-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            color: var(--text-muted);
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .remember-me-row input {
-            accent-color: var(--accent);
-            cursor: pointer;
-        }
-
-        .glass-btn, .profile-action-btn {
-            padding: 10px 16px;
-            font-size: 13px;
-            width: 100%;
-        }
-
-        .profile-action-btn.danger {
-            color: #ff5c5c;
-        }
-
-        .profile-action-btn.danger:hover {
-            color: #ff7a7a;
-            box-shadow:
-                inset 0 0.125em 0.125em rgba(255, 255, 255, 0.18),
-                inset 0 -0.125em 0.15em rgba(255, 100, 100, 0.65),
-                0 0.25em 0.85em rgba(255, 68, 68, 0.35);
-        }
-
-        .settings-btn > .c2-label {
-            width: 100%;
-            justify-content: flex-start;
-            gap: 12px;
-        }
-
-        .settings-icon-wrapper {
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .settings-icon {
-            width: 18px;
-            height: 18px;
-            object-fit: contain;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .glass-btn.settings-btn:hover .settings-icon {
-            transform: rotate(90deg);
-        }
-
-        #history-list {
-            flex-grow: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 2px;
-        }
-
-        #history-list::-webkit-scrollbar { width: 4px; }
-        #history-list::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 4px; }
-
-        .history-item {
-            padding: 10px 14px;
-            font-size: 13px;
-            color: var(--text-muted);
-            width: 100%;
-            justify-content: space-between;
-        }
-
-        .history-item > .c2-label {
-            width: 100%;
-            justify-content: space-between;
-        }
-
-        .history-item-title {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 185px;
-            cursor: pointer;
-        }
-
-        .history-item.active {
-            color: var(--text-main);
-            box-shadow:
-                inset 0 0.125em 0.125em rgba(255, 255, 255, 0.22),
-                inset 0 -0.125em 0.15em var(--accent),
-                0 0 14px var(--accent-glow);
-        }
-
-        .delete-btn {
-            width: 24px;
-            height: 24px;
-            padding: 0;
-            font-size: 13px;
-            color: #ff5c5c;
-            flex-shrink: 0;
-        }
-
-        .sidebar-footer {
-            border-top: 1px solid var(--glass-border);
-            padding-top: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        #main-content {
-            flex-grow: 1;
-            position: relative;
-            z-index: 5;
-            display: flex;
-            flex-direction: column;
-        }
-
-        #landing-ui {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            z-index: 5;
-            pointer-events: none;
-            padding-bottom: 60px;
-        }
-
-        #beta-text {
-            font-size: 14px;
-            letter-spacing: 5px;
-            color: var(--accent);
-            opacity: 0.9;
-            margin-bottom: 20px;
-        }
-
-        #hero-logo-center {
-            width: 180px;
-            height: 180px;
-            object-fit: contain;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 24px var(--accent-glow));
-        }
-
-        #hero-text {
-            font-size: 24px;
-            font-weight: 300;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-        }
-
-        body.chat-active #landing-ui {
-            opacity: 0;
-            transform: scale(0.95) translateY(-20px);
-            pointer-events: none;
-        }
-
-        /* --- FULL-SCREEN GLOWING ORBIT (NEW CHAT) & RGB BURST (FIRST PROMPT -> TYPEWRITER START) --- */
         @keyframes levianGlowOrbit {
             0% { transform: rotate(0deg) scale(1.14); }
             50% { transform: rotate(180deg) scale(1.22); }
@@ -870,37 +544,13 @@
         }
 
         @keyframes levianPlusSpectrumCycle {
-            0% {
-                --plus-hue: 0deg;
-                background-position: 0% 50%;
-            }
-            50% {
-                --plus-hue: 180deg;
-                background-position: 100% 50%;
-            }
-            100% {
-                --plus-hue: 360deg;
-                background-position: 0% 50%;
-            }
+            0% { --plus-hue: 0deg; background-position: 0% 50%; }
+            50% { --plus-hue: 180deg; background-position: 100% 50%; }
+            100% { --plus-hue: 360deg; background-position: 0% 50%; }
         }
 
-        #levianPlusChatBg {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0;
-            overflow: hidden;
-            transition: opacity 0.45s ease;
-        }
-
-        /* Glowing revolving lights on the new-chat screen (spans full screen including sidebar) */
-        body:not(.chat-active) #levianPlusChatBg {
-            opacity: 1;
-        }
-
+        #levianPlusChatBg { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; opacity: 0; overflow: hidden; transition: opacity 0.45s ease; }
+        body:not(.chat-active) #levianPlusChatBg { opacity: 1; }
         #levianPlusChatBg::before {
             content: "";
             position: absolute;
@@ -911,189 +561,46 @@
                 radial-gradient(circle at 52% 82%, color-mix(in srgb, var(--accent) 44%, transparent), transparent 55%);
             filter: blur(46px) saturate(150%);
             animation: levianGlowOrbit 16s linear infinite;
-            transition: opacity 0.45s ease;
         }
 
-        /* Burst into the original RGB spectrum on the first prompt of a new chat */
-        body.rgb-burst #levianPlusChatBg {
-            opacity: 1;
-        }
-
+        body.rgb-burst #levianPlusChatBg { opacity: 1; }
         body.rgb-burst #levianPlusChatBg::before {
             background:
                 radial-gradient(circle at 18% 25%, hsla(calc(220deg + var(--plus-hue)), 92%, 42%, 0.48), transparent 55%),
                 radial-gradient(circle at 82% 22%, hsla(calc(275deg + var(--plus-hue)), 90%, 48%, 0.44), transparent 55%),
-                radial-gradient(circle at 50% 78%, hsla(calc(185deg + var(--plus-hue)), 95%, 45%, 0.42), transparent 58%),
-                radial-gradient(circle at 72% 68%, hsla(calc(320deg + var(--plus-hue)), 88%, 46%, 0.40), transparent 55%),
-                linear-gradient(
-                    135deg,
-                    hsla(calc(225deg + var(--plus-hue)), 85%, 14%, 0.85),
-                    hsla(calc(270deg + var(--plus-hue)), 80%, 16%, 0.85),
-                    hsla(calc(190deg + var(--plus-hue)), 85%, 15%, 0.85),
-                    hsla(calc(315deg + var(--plus-hue)), 80%, 16%, 0.85)
-                );
+                radial-gradient(circle at 50% 78%, hsla(calc(185deg + var(--plus-hue)), 95%, 45%, 0.42), transparent 58%);
             background-size: 240% 240%;
             filter: blur(28px) saturate(165%);
             animation: levianPlusSpectrumCycle 6s ease-in-out infinite;
         }
 
-        #levianPlusChatBg::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-            background-size: 24px 24px;
-            opacity: 0.45;
-        }
-
-        [data-theme="light"] #levianPlusChatBg::after {
-            background-image: radial-gradient(rgba(17, 17, 20, 0.14) 1px, transparent 1px);
-        }
-
-        /* --- CHAT STREAM --- */
-        #chat-stream {
-            position: relative;
-            flex-grow: 1;
-            padding: 36px 10%;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            padding-bottom: 150px;
-            z-index: 4;
-        }
-
+        #chat-stream { position: relative; flex-grow: 1; padding: 36px 10%; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; opacity: 0; transition: opacity 0.5s ease; padding-bottom: 150px; z-index: 4; }
         body.chat-active #chat-stream { opacity: 1; }
-
-        #chat-stream > .msg-wrapper {
-            position: relative;
-            z-index: 4;
-        }
-
         .msg-wrapper { display: flex; width: 100%; gap: 14px; align-items: flex-start; }
         .msg-wrapper.user-wrapper { justify-content: flex-end; }
-
-        .ai-avatar {
-            width: 36px;
-            height: 36px;
-            object-fit: contain;
-            flex-shrink: 0;
-            filter: drop-shadow(0 0 8px var(--accent-glow));
-        }
-
+        .ai-avatar { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
         .ai-avatar.thinking { animation: spin 1.6s linear infinite; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        .msg {
-            max-width: 78%;
-            line-height: 1.6;
-            font-size: 15px;
-            padding: 14px 20px;
-            border-radius: 16px;
-            word-wrap: break-word;
-        }
+        .msg { max-width: 78%; line-height: 1.6; font-size: 15px; padding: 14px 20px; border-radius: 16px; word-wrap: break-word; }
+        .msg.user { background: var(--glass-surface); background-color: var(--user-bubble); border: 1px solid var(--glass-border); border-bottom-right-radius: 4px; }
+        .msg.ai { background: var(--glass-bg); border: 1px solid rgba(255, 255, 255, 0.08); border-bottom-left-radius: 4px; }
 
-        .msg.user {
-            background: var(--glass-surface);
-            background-color: var(--user-bubble);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            box-shadow: inset 0 1px 1px var(--glass-rim);
-            border-bottom-right-radius: 4px;
-        }
-
-        .msg.ai {
-            background: var(--glass-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: var(--text-main);
-            border-bottom-left-radius: 4px;
-        }
-
-        /* --- CODE BLOCK BOX WITH LANGUAGE LABEL, COPY & DOWNLOAD --- */
-        .code-block-box {
-            margin: 14px 0;
-            border-radius: 14px;
-            overflow: hidden;
-            background: rgba(8, 9, 13, 0.72);
-            border: 1px solid var(--glass-border);
-            box-shadow:
-                inset 0 1px 1px var(--glass-rim),
-                0 8px 24px rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        [data-theme="light"] .code-block-box {
-            background: rgba(255, 255, 255, 0.78);
-        }
-
-        .code-block-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 14px;
-            background: var(--glass-surface);
-            border-bottom: 1px solid var(--glass-border);
-            gap: 10px;
-        }
-
-        .code-lang-badge {
-            font-family: 'RostexWeb', 'SFProWeb', monospace;
+        .tts-btn {
+            margin-top: 8px;
+            padding: 4px 10px;
             font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: var(--accent);
+            border-radius: 999vw;
         }
 
-        .code-block-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .code-action-btn {
-            padding: 5px 12px;
-            font-size: 11px;
-            letter-spacing: 0.4px;
-        }
-
-        .code-block-pre {
-            margin: 0;
-            padding: 14px 16px;
-            overflow-x: auto;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 13px;
-            line-height: 1.55;
-            color: var(--text-main);
-        }
-
-        .code-block-pre code {
-            font-family: inherit;
-            background: none;
-            padding: 0;
-        }
-
-        .inline-code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.9em;
-            padding: 2px 6px;
-            border-radius: 6px;
-            background: var(--glass-hover);
-            border: 1px solid var(--glass-border);
-        }
-
-        .typing-cursor {
-            font-weight: bold;
-            color: var(--accent);
-            animation: blink 0.5s steps(2, start) infinite;
-        }
-
+        .code-block-box { margin: 14px 0; border-radius: 14px; overflow: hidden; background: rgba(8, 9, 13, 0.72); border: 1px solid var(--glass-border); }
+        .code-block-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: var(--glass-surface); border-bottom: 1px solid var(--glass-border); }
+        .code-lang-badge { font-family: 'RostexWeb', monospace; font-size: 11px; font-weight: 700; color: var(--accent); }
+        .code-block-actions { display: flex; gap: 8px; }
+        .code-action-btn { padding: 5px 12px; font-size: 11px; }
+        .code-block-pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: ui-monospace, monospace; font-size: 13px; }
+        .inline-code { font-family: ui-monospace, monospace; font-size: 0.9em; padding: 2px 6px; border-radius: 6px; background: var(--glass-hover); }
+        .typing-cursor { font-weight: bold; color: var(--accent); animation: blink 0.5s steps(2, start) infinite; }
         @keyframes blink { to { visibility: hidden; } }
 
         #input-container {
@@ -1110,14 +617,6 @@
             gap: 10px;
             cursor: text;
             z-index: 100;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        #input-container:focus-within {
-            border-color: var(--accent);
-            box-shadow:
-                inset 0 1px 1px var(--glass-rim),
-                0 10px 36px var(--accent-glow);
         }
 
         textarea {
@@ -1132,118 +631,71 @@
             min-height: 24px;
             max-height: 120px;
             padding: 8px 0;
-            overflow-y: auto;
         }
 
-        textarea::placeholder {
-            color: var(--text-muted);
-            letter-spacing: 0.4px;
-        }
+        .controls { display: flex; align-items: center; gap: 10px; padding-bottom: 4px; }
+        .send-btn { width: 38px; height: 38px; padding: 0; color: var(--text-muted); flex-shrink: 0; }
+        .send-btn svg { width: 17px; height: 17px; fill: currentColor; }
 
-        .controls {
-            display: flex;
+        /* --- VOICE RECORDING MODE (RGB PILL CUTOUT WAVEFORM) --- */
+        #voice-ui {
+            display: none;
             align-items: center;
             gap: 10px;
-            padding-bottom: 4px;
+            width: 100%;
+            min-height: 46px;
         }
 
-        .send-btn {
+        #input-container.recording-mode { padding: 8px 14px; }
+        #input-container.recording-mode #userInput,
+        #input-container.recording-mode .controls { display: none !important; }
+        #input-container.recording-mode #voice-ui { display: flex; }
+
+        .voice-wave-viewport {
+            position: relative;
+            flex: 1;
+            height: 42px;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        #voiceCanvas { width: 100%; height: 100%; display: block; }
+
+        .voice-round-btn {
             width: 38px;
             height: 38px;
             padding: 0;
-            color: var(--text-muted);
-            flex-shrink: 0;
-        }
-
-        .send-btn svg {
-            width: 17px;
-            height: 17px;
-            fill: currentColor;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.58);
-            backdrop-filter: blur(10px);
-            z-index: 200;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .settings-card {
-            width: 90%;
-            max-width: 480px;
-            padding: 25px;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .settings-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--glass-border);
-            padding-bottom: 12px;
-        }
-
-        .settings-title { font-size: 18px; font-weight: 600; }
-
-        .close-modal {
-            width: 32px;
-            height: 32px;
-            padding: 0;
-            font-size: 15px;
-        }
-
-        .settings-section { display: flex; flex-direction: column; gap: 10px; }
-        .settings-label { font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.6px; }
-
-        .themes-slot-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-            gap: 10px;
-        }
-
-        .theme-card-option {
-            padding: 10px 12px;
-            font-size: 12px;
-            width: 100%;
-        }
-
-        .theme-card-option.active {
-            color: var(--accent);
-            box-shadow:
-                inset 0 0.125em 0.125em rgba(255, 255, 255, 0.22),
-                inset 0 -0.125em 0.15em var(--accent),
-                0 0 14px var(--accent-glow);
-        }
-
-        .theme-card-preview {
-            width: 14px;
-            height: 14px;
             border-radius: 50%;
             flex-shrink: 0;
+            color: var(--text-main);
         }
 
+        .voice-stop-square {
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            background: currentColor;
+            display: block;
+        }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(10px); z-index: 200; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .settings-card { width: 90%; max-width: 480px; padding: 25px; border-radius: 20px; display: flex; flex-direction: column; gap: 20px; }
+        .settings-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; }
+        .settings-title { font-size: 18px; font-weight: 600; }
+        .close-modal { width: 32px; height: 32px; padding: 0; font-size: 15px; }
+        .settings-section { display: flex; flex-direction: column; gap: 10px; }
+        .settings-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .themes-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+        .theme-card-option { padding: 10px 12px; font-size: 12px; width: 100%; }
+        .theme-card-option.active { color: var(--accent); box-shadow: inset 0 -0.125em 0.15em var(--accent), 0 0 14px var(--accent-glow); }
+        .theme-card-preview { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
         @media (max-width: 768px) {
-            #sidebar {
-                position: fixed;
-                left: 0;
-                top: 0;
-                transform: translateX(-100%);
-            }
+            #sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
             #sidebar.open { transform: translateX(0); }
             #input-container { width: 92%; }
             .msg { max-width: 88%; }
@@ -1251,52 +703,24 @@
     </style>
 </head>
 <body>
-
-    <!-- SVG Filters (Goo Dropup + Liquid Glass Refraction/Aberration/Frost) -->
     <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
         <defs>
             <filter id="goo">
-                <feGaussianBlur
-                    id="SvgjsFeGaussianBlur1000"
-                    result="SvgjsFeGaussianBlur1000"
-                    in="SourceGraphic"
-                    stdDeviation="13"
-                ></feGaussianBlur>
-                <feColorMatrix
-                    id="SvgjsFeColorMatrix1001"
-                    result="SvgjsFeColorMatrix1001"
-                    in="SvgjsFeGaussianBlur1000"
-                    values="
-                        1 0 0 0 0
-                        0 1 0 0 0
-                        0 0 1 0 0
-                        0 0 0 13 -10
-                    "
-                    type="matrix"
-                ></feColorMatrix>
-                <feComposite
-                    id="SvgjsFeComposite1002"
-                    result="SvgjsFeComposite1002"
-                    in="SvgjsFeColorMatrix1001"
-                    operator="atop"
-                ></feComposite>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="blur"></feGaussianBlur>
+                <feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 13 -10" type="matrix" result="matrix"></feColorMatrix>
+                <feComposite in="SourceGraphic" in2="matrix" operator="atop"></feComposite>
             </filter>
-
             <filter id="liquid-glass-filter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
                 <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="3" result="noise" />
                 <feGaussianBlur in="noise" stdDeviation="3" result="smoothNoise" />
-
                 <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="120" xChannelSelector="R" yChannelSelector="G" result="dispR" />
                 <feOffset in="dispR" dx="2.0" dy="0" result="offR" />
                 <feColorMatrix in="offR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
-
                 <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="110" xChannelSelector="R" yChannelSelector="G" result="dispG" />
                 <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green" />
-
                 <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="100" xChannelSelector="R" yChannelSelector="G" result="dispB" />
                 <feOffset in="dispB" dx="-2.0" dy="0" result="offB" />
                 <feColorMatrix in="offB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue" />
-
                 <feBlend in="red" in2="green" mode="screen" result="rg" />
                 <feBlend in="rg" in2="blue" mode="screen" result="recombined" />
                 <feGaussianBlur in="recombined" stdDeviation="1.7" />
@@ -1309,7 +733,6 @@
         <div class="liquid-orb orb-2"></div>
     </div>
 
-    <!-- Full-screen glowing orbit on new chat; bursts into RGB on first prompt until typewriter begins -->
     <div id="levianPlusChatBg" aria-hidden="true"></div>
 
     <aside id="sidebar" class="glass">
@@ -1333,10 +756,7 @@
                             <input type="checkbox" id="rememberMeCheck" checked> Remember me
                         </label>
                         <button type="button" class="c2-btn profile-action-btn" onclick="triggerGoogleLogin()">
-                            <span class="c2-label">
-                                <svg style="width:16px;height:16px;" viewBox="0 0 24 24"><path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C9.28 19.27 6.5 16.42 6.5 12s2.78-7.27 5.73-7.27c1.4 0 2.66.5 3.65 1.32l2.04-2.04C16.42 2.61 14.39 2 12.23 2 6.59 2 2 6.59 2 12.23s4.59 10.23 10.23 10.23c5.9 0 9.8-4.15 9.8-10.02 0-.69-.07-1.34-.18-1.94z"/></svg>
-                                Sign in with Google
-                            </span>
+                            <span class="c2-label">Sign in with Google</span>
                         </button>
                     </div>
 
@@ -1360,7 +780,6 @@
         </div>
 
         <button type="button" class="c2-btn glass-btn" onclick="startNewChat()"><span class="c2-label">+ New Chat</span></button>
-
         <div id="history-list"></div>
 
         <div class="sidebar-footer">
@@ -1394,10 +813,7 @@
                 </select>
 
                 <div class="goo-version-picker" id="versionPicker" onclick="event.stopPropagation()">
-                    <div class="goo-gooey-layer" aria-hidden="true">
-                        <div class="goo-blob-pill"></div>
-                    </div>
-
+                    <div class="goo-gooey-layer" aria-hidden="true"><div class="goo-blob-pill"></div></div>
                     <div class="goo-dropup-tray" id="versionDropupTray" role="listbox" aria-label="Levian versions">
                         <button type="button" class="c2-btn goo-option-btn" data-value="gemini-3.1-flash-lite" onclick="selectVersion('gemini-3.1-flash-lite', '1.5 Sparx (Lite)')">
                             <span class="c2-label">⚡ 1.5 Sparx (Lite)</span>
@@ -1406,15 +822,36 @@
                             <span class="c2-label">🌩️ 2.1 Lightning (PRO)</span>
                         </button>
                     </div>
-
                     <button type="button" class="c2-btn goo-trigger-btn" id="versionTriggerBtn" onclick="toggleVersionDropup(event)" aria-expanded="false" aria-haspopup="listbox">
                         <span class="c2-label"><span id="versionTriggerLabel">2.1 Lightning (PRO)</span> ▴</span>
                     </button>
                 </div>
 
+                <!-- Mic button (left of Send) -->
+                <button type="button" class="c2-btn send-btn" id="micBtn" onclick="startVoiceRecording(event)" aria-label="Voice input" title="Record voice">
+                    <span class="c2-label">
+                        <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>
+                    </span>
+                </button>
+
                 <button type="button" class="c2-btn send-btn" onclick="sendMessage(event)" aria-label="Send message">
                     <span class="c2-label">
                         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Recording Mode UI -->
+            <div id="voice-ui" onclick="event.stopPropagation()">
+                <div class="voice-wave-viewport">
+                    <canvas id="voiceCanvas"></canvas>
+                </div>
+                <button type="button" class="c2-btn voice-round-btn" onclick="stopVoiceRecording(false, event)" aria-label="Cancel voice recording" title="Stop">
+                    <span class="c2-label"><span class="voice-stop-square"></span></span>
+                </button>
+                <button type="button" class="c2-btn voice-round-btn" onclick="stopVoiceRecording(true, event)" aria-label="Send voice message" title="Send">
+                    <span class="c2-label">
+                        <svg style="width:17px;height:17px;fill:currentColor;" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
                     </span>
                 </button>
             </div>
@@ -1427,34 +864,18 @@
                 <span class="settings-title">Settings Panel</span>
                 <button type="button" class="c2-btn close-modal" onclick="closeSettings()" aria-label="Close settings"><span class="c2-label">✕</span></button>
             </div>
-
             <div class="settings-section">
                 <span class="settings-label">THEMES</span>
                 <div class="themes-slot-grid">
-                    <button type="button" class="c2-btn theme-card-option" data-t="dark" onclick="selectTheme('dark')">
-                        <span class="c2-label"><span class="theme-card-preview" style="background:#00f3ff;"></span><span>Dark</span></span>
-                    </button>
-                    <button type="button" class="c2-btn theme-card-option" data-t="light" onclick="selectTheme('light')">
-                        <span class="c2-label"><span class="theme-card-preview" style="background:#0078ff;"></span><span>Light</span></span>
-                    </button>
-                    <button type="button" class="c2-btn theme-card-option" data-t="blue" onclick="selectTheme('blue')">
-                        <span class="c2-label"><span class="theme-card-preview" style="background:#38bdf8;"></span><span>Midnight</span></span>
-                    </button>
-                    <button type="button" class="c2-btn theme-card-option" data-t="cyberpunk" onclick="selectTheme('cyberpunk')">
-                        <span class="c2-label"><span class="theme-card-preview" style="background:#ff007f;"></span><span>Cyberpunk</span></span>
-                    </button>
-                    <button type="button" class="c2-btn theme-card-option" data-t="matrix" onclick="selectTheme('matrix')">
-                        <span class="c2-label"><span class="theme-card-preview" style="background:#00ff66;"></span><span>Matrix</span></span>
-                    </button>
-                    <button type="button" class="c2-btn theme-card-option" data-t="sunset" onclick="selectTheme('sunset')">
-                        <span class="c2-label"><span class="theme-card-preview" style="background:#ff9900;"></span><span>Sunset</span></span>
-                    </button>
-                    <button type="button" class="c2-btn theme-card-option" data-t="oled" onclick="selectTheme('oled')">
-                        <span class="c2-label"><span class="theme-card-preview" style="background:#ffffff; border:1px solid #777;"></span><span>OLED</span></span>
-                    </button>
+                    <button type="button" class="c2-btn theme-card-option" data-t="dark" onclick="selectTheme('dark')"><span class="c2-label"><span class="theme-card-preview" style="background:#00f3ff;"></span><span>Dark</span></span></button>
+                    <button type="button" class="c2-btn theme-card-option" data-t="light" onclick="selectTheme('light')"><span class="c2-label"><span class="theme-card-preview" style="background:#0078ff;"></span><span>Light</span></span></button>
+                    <button type="button" class="c2-btn theme-card-option" data-t="blue" onclick="selectTheme('blue')"><span class="c2-label"><span class="theme-card-preview" style="background:#38bdf8;"></span><span>Midnight</span></span></button>
+                    <button type="button" class="c2-btn theme-card-option" data-t="cyberpunk" onclick="selectTheme('cyberpunk')"><span class="c2-label"><span class="theme-card-preview" style="background:#ff007f;"></span><span>Cyberpunk</span></span></button>
+                    <button type="button" class="c2-btn theme-card-option" data-t="matrix" onclick="selectTheme('matrix')"><span class="c2-label"><span class="theme-card-preview" style="background:#00ff66;"></span><span>Matrix</span></span></button>
+                    <button type="button" class="c2-btn theme-card-option" data-t="sunset" onclick="selectTheme('sunset')"><span class="c2-label"><span class="theme-card-preview" style="background:#ff9900;"></span><span>Sunset</span></span></button>
+                    <button type="button" class="c2-btn theme-card-option" data-t="oled" onclick="selectTheme('oled')"><span class="c2-label"><span class="theme-card-preview" style="background:#ffffff; border:1px solid #777;"></span><span>OLED</span></span></button>
                 </div>
             </div>
-
             <div class="settings-section" style="border-top:1px solid var(--glass-border); padding-top:15px;">
                 <span class="settings-label">ARCHIVES &amp; DATA</span>
                 <a class="c2-btn glass-btn" href="https://levianai.qzz.io/levianaiplus" target="_blank" rel="noopener noreferrer">
@@ -1466,14 +887,20 @@
     </div>
 
     <script>
+        const WORKER_ORIGIN = "https://nova-tech-web.aroush-yt31.workers.dev";
+        const STT_WORKER_URL = `${WORKER_ORIGIN}/stt`;
+        const TTS_WORKER_URL = `${WORKER_ORIGIN}/tts`;
+
         let sessions = JSON.parse(localStorage.getItem('levian_sessions') || '[]');
         let activeSessionId = null;
-
         let googleUser = JSON.parse(localStorage.getItem('levian_google_user') || 'null');
         let cloudSessions = JSON.parse(localStorage.getItem('levian_cloud_sessions') || '{}');
         let cachedOAuthKey = null;
+        let activeTtsAudio = null;
+        let activeTtsBtn = null;
 
         const codeBlockStore = new Map();
+        const messageTextStore = new Map();
         let codeBlockCounter = 0;
 
         const body = document.body;
@@ -1508,23 +935,13 @@
         function selectVersion(modelValue, displayLabel) {
             const selectEl = document.getElementById('modelSelect');
             if (selectEl) selectEl.value = modelValue;
-
             const labelEl = document.getElementById('versionTriggerLabel');
             if (labelEl) labelEl.textContent = displayLabel;
-
             const picker = document.getElementById('versionPicker');
-            if (picker) {
-                picker.style.setProperty('--c3-hue', modelValue === 'gemini-3.5-flash' ? '265' : '192');
-            }
-
+            if (picker) picker.style.setProperty('--c3-hue', modelValue === 'gemini-3.5-flash' ? '265' : '192');
             document.querySelectorAll('.goo-option-btn').forEach(btn => {
-                if (btn.getAttribute('data-value') === modelValue) {
-                    btn.classList.add('selected');
-                } else {
-                    btn.classList.remove('selected');
-                }
+                btn.classList.toggle('selected', btn.getAttribute('data-value') === modelValue);
             });
-
             const trigger = document.getElementById('versionTriggerBtn');
             if (picker) picker.classList.remove('open');
             if (trigger) trigger.setAttribute('aria-expanded', 'false');
@@ -1532,11 +949,9 @@
 
         async function fetchOAuthKey() {
             try {
-                const res = await fetch("https://nova-tech-web.aroush-yt31.workers.dev/levian?model=config", { method: "POST" });
+                const res = await fetch(`${WORKER_ORIGIN}/levian?model=config`, { method: "POST" });
                 const data = await res.json();
-                if (data.gOAuthKey) {
-                    cachedOAuthKey = data.gOAuthKey;
-                }
+                if (data.gOAuthKey) cachedOAuthKey = data.gOAuthKey;
             } catch (err) {
                 console.warn("Failed to retrieve OAuth config from worker", err);
             }
@@ -1544,10 +959,7 @@
 
         function saveStateToStorage() {
             if (googleUser && googleUser.email) {
-                cloudSessions[googleUser.email] = {
-                    sessions: sessions,
-                    memberSince: googleUser.memberSince
-                };
+                cloudSessions[googleUser.email] = { sessions, memberSince: googleUser.memberSince };
                 localStorage.setItem('levian_cloud_sessions', JSON.stringify(cloudSessions));
                 if (document.getElementById('rememberMeCheck').checked) {
                     localStorage.setItem('levian_google_user', JSON.stringify(googleUser));
@@ -1559,14 +971,12 @@
 
         function toggleProfileMenu(e) {
             e.stopPropagation();
-            const menu = document.getElementById('profileMenu');
-            menu.classList.toggle('active');
+            document.getElementById('profileMenu').classList.toggle('active');
         }
 
         window.addEventListener('click', () => {
             const menu = document.getElementById('profileMenu');
             if (menu) menu.classList.remove('active');
-
             const picker = document.getElementById('versionPicker');
             const trigger = document.getElementById('versionTriggerBtn');
             if (picker && picker.classList.contains('open')) {
@@ -1576,72 +986,33 @@
         });
 
         async function triggerGoogleLogin() {
-            if (!cachedOAuthKey) {
-                await fetchOAuthKey();
-            }
-            if (!cachedOAuthKey) {
-                alert("Google Client ID could not be loaded from Worker environment.");
-                return;
-            }
-
-            if (typeof google === 'undefined' || !google.accounts) {
-                alert("Google Identity Services script is still loading. Please try again in a moment.");
-                return;
-            }
-
-            google.accounts.id.initialize({
-                client_id: cachedOAuthKey,
-                callback: handleGoogleCredentialResponse
-            });
-
+            if (!cachedOAuthKey) await fetchOAuthKey();
+            if (!cachedOAuthKey || typeof google === 'undefined' || !google.accounts) return;
+            google.accounts.id.initialize({ client_id: cachedOAuthKey, callback: handleGoogleCredentialResponse });
             google.accounts.id.prompt(notification => {
                 if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-                    google.accounts.id.renderButton(
-                        document.getElementById('loggedOutView'),
-                        { theme: 'outline', size: 'large' }
-                    );
+                    google.accounts.id.renderButton(document.getElementById('loggedOutView'), { theme: 'outline', size: 'large' });
                 }
             });
         }
 
         function decodeJWT(token) {
             try {
-                let base64Url = token.split('.')[1];
-                let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-                let jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
                 return JSON.parse(jsonPayload);
-            } catch (e) {
-                return null;
-            }
+            } catch (e) { return null; }
         }
 
         function handleGoogleCredentialResponse(response) {
             const payload = decodeJWT(response.credential);
-            if (!payload) {
-                alert("Failed to parse Google login profile.");
-                return;
-            }
-
+            if (!payload) return;
             const memberDate = new Date().toLocaleDateString();
-            googleUser = {
-                name: payload.name || "Google User",
-                email: payload.email,
-                picture: payload.picture || "LEVIANICON.png",
-                memberSince: memberDate
-            };
-
-            const rememberMe = document.getElementById('rememberMeCheck').checked;
-            if (rememberMe) {
-                localStorage.setItem('levian_google_user', JSON.stringify(googleUser));
-            }
-
-            if (cloudSessions[googleUser.email]) {
-                sessions = cloudSessions[googleUser.email].sessions || [];
-            } else {
-                cloudSessions[googleUser.email] = { sessions: sessions, memberSince: memberDate };
-                localStorage.setItem('levian_cloud_sessions', JSON.stringify(cloudSessions));
-            }
-
+            googleUser = { name: payload.name || "Google User", email: payload.email, picture: payload.picture || "LEVIANICON.png", memberSince: memberDate };
+            if (document.getElementById('rememberMeCheck').checked) localStorage.setItem('levian_google_user', JSON.stringify(googleUser));
+            if (cloudSessions[googleUser.email]) sessions = cloudSessions[googleUser.email].sessions || [];
+            else { cloudSessions[googleUser.email] = { sessions, memberSince: memberDate }; localStorage.setItem('levian_cloud_sessions', JSON.stringify(cloudSessions)); }
             syncSessionsView();
             renderHistorySidebar();
             startNewChat();
@@ -1652,9 +1023,7 @@
             const rememberedUser = localStorage.getItem('levian_google_user');
             if (rememberedUser) {
                 googleUser = JSON.parse(rememberedUser);
-                if (googleUser && cloudSessions[googleUser.email]) {
-                    sessions = cloudSessions[googleUser.email].sessions || [];
-                }
+                if (googleUser && cloudSessions[googleUser.email]) sessions = cloudSessions[googleUser.email].sessions || [];
             }
             syncSessionsView();
         }
@@ -1663,11 +1032,9 @@
             const loggedOutView = document.getElementById('loggedOutView');
             const loggedInView = document.getElementById('loggedInView');
             const profileTrigger = document.getElementById('profileTrigger');
-
             if (googleUser) {
                 loggedOutView.style.display = 'none';
                 loggedInView.style.display = 'flex';
-
                 profileTrigger.innerHTML = `<span class="c2-label"><img src="${googleUser.picture}" alt="Profile"></span>`;
                 document.getElementById('profileMenuAvatar').innerHTML = `<img src="${googleUser.picture}" alt="Profile">`;
                 document.getElementById('profileMenuName').textContent = googleUser.name;
@@ -1692,7 +1059,7 @@
         }
 
         function deleteGoogleAccountData() {
-            if (confirm("Are *Sure* you want to delete your account?")) {
+            if (confirm("Are you sure you want to delete your account?")) {
                 if (googleUser && googleUser.email) {
                     delete cloudSessions[googleUser.email];
                     localStorage.setItem('levian_cloud_sessions', JSON.stringify(cloudSessions));
@@ -1709,90 +1076,134 @@
             renderHistorySidebar();
         }
 
-      function renderHistorySidebar() {
-    historyList.innerHTML = '';
-    sessions.forEach(session => {
-        const isActive = String(session.id) === String(activeSessionId) ? 'active' : '';
-        const item = document.createElement('div');
-        item.className = `c2-btn history-item ${isActive}`;
-        item.style.cursor = 'pointer';
+        function renderHistorySidebar() {
+            historyList.innerHTML = '';
+            sessions.forEach(session => {
+                const isActive = String(session.id) === String(activeSessionId) ? 'active' : '';
+                const item = document.createElement('div');
+                item.className = `c2-btn history-item ${isActive}`;
+                item.style.cursor = 'pointer';
 
-        const label = document.createElement('span');
-        label.className = 'c2-label';
+                const label = document.createElement('span');
+                label.className = 'c2-label';
 
-        const titleSpan = document.createElement('span');
-        titleSpan.className = 'history-item-title';
-        titleSpan.title = session.title || 'Untitled Chat';
-        titleSpan.textContent = session.title || 'Untitled Chat';
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'history-item-title';
+                titleSpan.title = session.title || 'Untitled Chat';
+                titleSpan.textContent = session.title || 'Untitled Chat';
 
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'c2-btn delete-btn';
-        delBtn.title = 'Delete';
-        delBtn.innerHTML = '<span class="c2-label">✕</span>';
-        delBtn.addEventListener('click', (event) => deleteSession(session.id, event));
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'c2-btn delete-btn';
+                delBtn.title = 'Delete';
+                delBtn.innerHTML = '<span class="c2-label">✕</span>';
+                delBtn.addEventListener('click', (event) => deleteSession(session.id, event));
 
-        label.appendChild(titleSpan);
-        label.appendChild(delBtn);
-        item.appendChild(label);
+                label.appendChild(titleSpan);
+                label.appendChild(delBtn);
+                item.appendChild(label);
+                item.addEventListener('click', () => loadSession(session.id));
+                historyList.appendChild(item);
+            });
 
-        item.addEventListener('click', () => loadSession(session.id));
-        historyList.appendChild(item);
-    });
-
-    if (googleUser) {
-        document.getElementById('statSavedChats').textContent = sessions.length;
-    }
-}
-
-function loadSession(id) {
-    const session = sessions.find(s => String(s.id) === String(id));
-    if (!session) return;
-
-    activeSessionId = session.id;
-    stream.innerHTML = '';
-    body.classList.add('chat-active');
-    body.classList.remove('rgb-burst');
-
-    const history = Array.isArray(session.history) ? session.history : [];
-    history.forEach(msg => {
-        const text = msg?.parts?.[0]?.text;
-        if (typeof text !== 'string') return;
-        if (msg.role === 'user' && text.startsWith("System instruction:")) return;
-        if (msg.role === 'model' && text === "Understood.") return;
-
-        if (msg.role === 'user') {
-            stream.innerHTML += `
-                <div class="msg-wrapper user-wrapper">
-                    <div class="msg user">${formatMarkdown(text)}</div>
-                </div>`;
-        } else {
-            stream.innerHTML += `
-                <div class="msg-wrapper">
-                    <img src="LEVIANICON.png" class="ai-avatar" alt="L">
-                    <div class="msg ai">${formatMarkdown(text)}</div>
-                </div>`;
+            if (googleUser) document.getElementById('statSavedChats').textContent = sessions.length;
         }
-    });
 
-    document.getElementById('sidebar')?.classList.remove('open');
-    stream.scrollTop = stream.scrollHeight;
-    renderHistorySidebar();
-}
+        function createTtsButton(rawText) {
+            const msgKey = "tts_" + Math.random().toString(36).slice(2);
+            messageTextStore.set(msgKey, rawText);
+            return `<button type="button" class="c2-btn tts-btn" onclick="toggleSpeakMessage('${msgKey}', this)"><span class="c2-label">🔊 Speak</span></button>`;
+        }
+
+        async function toggleSpeakMessage(msgKey, btnEl) {
+            if (activeTtsAudio && !activeTtsAudio.paused) {
+                activeTtsAudio.pause();
+                activeTtsAudio = null;
+                if (activeTtsBtn) activeTtsBtn.querySelector('.c2-label').textContent = '🔊 Speak';
+                if (activeTtsBtn === btnEl) {
+                    activeTtsBtn = null;
+                    return;
+                }
+            }
+
+            const text = messageTextStore.get(msgKey);
+            if (!text) return;
+
+            const labelEl = btnEl?.querySelector('.c2-label');
+            if (labelEl) labelEl.textContent = '⏳ Loading';
+            activeTtsBtn = btnEl;
+
+            try {
+                const res = await fetch(TTS_WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text, lang: "en" })
+                });
+                const contentType = res.headers.get("content-type") || "";
+                let audioUrl = "";
+                if (contentType.includes("application/json")) {
+                    const data = await res.json();
+                    if (!data.audio) throw new Error(data.error || "Empty TTS audio");
+                    audioUrl = `data:audio/mpeg;base64,${data.audio}`;
+                } else {
+                    const blob = await res.blob();
+                    audioUrl = URL.createObjectURL(blob);
+                }
+
+                activeTtsAudio = new Audio(audioUrl);
+                if (labelEl) labelEl.textContent = '⏹ Stop';
+                activeTtsAudio.onended = () => {
+                    if (labelEl) labelEl.textContent = '🔊 Speak';
+                    activeTtsBtn = null;
+                };
+                await activeTtsAudio.play();
+            } catch (err) {
+                if (labelEl) labelEl.textContent = '🔊 Speak';
+                activeTtsBtn = null;
+                console.warn("TTS failed:", err);
+            }
+        }
+
+        function loadSession(id) {
+            const session = sessions.find(s => String(s.id) === String(id));
+            if (!session) return;
+
+            activeSessionId = session.id;
+            stream.innerHTML = '';
+            body.classList.add('chat-active');
+            body.classList.remove('rgb-burst');
+
+            const history = Array.isArray(session.history) ? session.history : [];
+            history.forEach(msg => {
+                const text = msg?.parts?.[0]?.text;
+                if (typeof text !== 'string') return;
+                if (msg.role === 'user' && text.startsWith("System instruction:")) return;
+                if (msg.role === 'model' && text === "Understood.") return;
+
+                if (msg.role === 'user') {
+                    stream.innerHTML += `<div class="msg-wrapper user-wrapper"><div class="msg user">${formatMarkdown(text)}</div></div>`;
+                } else {
+                    stream.innerHTML += `
+                        <div class="msg-wrapper">
+                            <img src="LEVIANICON.png" class="ai-avatar" alt="L">
+                            <div class="msg ai">${formatMarkdown(text)}<div>${createTtsButton(text)}</div></div>
+                        </div>`;
+                }
+            });
+
+            document.getElementById('sidebar')?.classList.remove('open');
+            stream.scrollTop = stream.scrollHeight;
+            renderHistorySidebar();
+        }
 
         function deleteSession(id, event) {
             event.stopPropagation();
             const target = sessions.find(s => s.id === id);
-            const label = target ? `"${target.title}"` : "this chat";
-            if (!confirm(`Delete ${label}?`)) return;
-
+            if (!confirm(`Delete ${target ? `"${target.title}"` : "this chat"}?`)) return;
             sessions = sessions.filter(s => s.id !== id);
             saveStateToStorage();
-            if (activeSessionId === id) {
-                startNewChat();
-            } else {
-                renderHistorySidebar();
-            }
+            if (activeSessionId === id) startNewChat();
+            else renderHistorySidebar();
         }
 
         function clearAllChats() {
@@ -1805,19 +1216,14 @@ function loadSession(id) {
         }
 
         function exportCurrentChat() {
-            if (!activeSessionId) {
-                alert("Start or open a conversation before exporting.");
-                return;
-            }
+            if (!activeSessionId) return alert("Start or open a conversation before exporting.");
             const session = sessions.find(s => s.id === activeSessionId);
             if (!session) return;
-
-            let txtContent = session.history.map(msg => {
+            const txtContent = session.history.map(msg => {
                 if (msg.role === 'user' && msg.parts[0].text.startsWith("System instruction:")) return "";
                 if (msg.role === 'model' && msg.parts[0].text === "Understood.") return "";
                 return `${msg.role === 'user' ? 'User' : 'Levian'}: ${msg.parts[0].text}`;
             }).filter(Boolean).join('\n\n');
-
             const blob = new Blob([txtContent], { type: "text/plain" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1829,22 +1235,15 @@ function loadSession(id) {
 
         async function fetchAutoTitleInBackground(sessionId, userPrompt, aiResponse) {
             try {
-                const workerUrl = `https://nova-tech-web.aroush-yt31.workers.dev/levian?model=gemini-3.1-flash-lite`;
                 const titlePrompt = `what should be the name of this conversation in short term title don't say anything else except the title. Context: User asked "${userPrompt.substring(0,200)}", AI answered "${aiResponse.substring(0,200)}"`;
-
-                const res = await fetch(workerUrl, {
+                const res = await fetch(`${WORKER_ORIGIN}/levian?model=gemini-3.1-flash-lite`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        contents: [{ role: "user", parts: [{ text: titlePrompt }] }]
-                    })
+                    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: titlePrompt }] }] })
                 });
-
                 const data = await res.json();
-                if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
-                    let generatedTitle = data.candidates[0].content.parts[0].text.trim();
-                    generatedTitle = generatedTitle.replace(/^["']|["']$/g, '').replace(/\n/g, ' ');
-
+                const generatedTitle = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim().replace(/^["']|["']$/g, '').replace(/\n/g, ' ');
+                if (generatedTitle) {
                     const sessionObj = sessions.find(s => s.id === sessionId);
                     if (sessionObj) {
                         sessionObj.title = generatedTitle;
@@ -1852,51 +1251,33 @@ function loadSession(id) {
                         renderHistorySidebar();
                     }
                 }
-            } catch (err) {
-                console.warn("Background titling failed:", err);
-            }
+            } catch (err) { console.warn("Background titling failed:", err); }
         }
 
         async function sendMessage(e) {
             if (e) e.stopPropagation();
-
             const text = input.value.trim();
             if (!text) return;
 
             let isFirstMessageInNewChat = false;
-
             if (activeSessionId === null) {
                 isFirstMessageInNewChat = true;
                 const newId = Date.now().toString();
-                const newSession = {
-                    id: newId,
-                    title: text.substring(0, 25) + (text.length > 25 ? "..." : ""),
-                    history: [systemPrompt, systemAck]
-                };
-                sessions.unshift(newSession);
+                sessions.unshift({ id: newId, title: text.substring(0, 25) + (text.length > 25 ? "..." : ""), history: [systemPrompt, systemAck] });
                 activeSessionId = newId;
                 saveStateToStorage();
             }
 
-            if (!body.classList.contains('chat-active')) {
-                body.classList.add('chat-active');
-            }
-            if (isFirstMessageInNewChat) {
-                body.classList.add('rgb-burst');
-            }
+            body.classList.add('chat-active');
+            if (isFirstMessageInNewChat) body.classList.add('rgb-burst');
 
             const currentSession = sessions.find(s => s.id === activeSessionId);
-
-            stream.innerHTML += `
-                <div class="msg-wrapper user-wrapper">
-                    <div class="msg user">${formatMarkdown(text)}</div>
-                </div>`;
-
+            stream.innerHTML += `<div class="msg-wrapper user-wrapper"><div class="msg user">${formatMarkdown(text)}</div></div>`;
             input.value = '';
             input.style.height = 'auto';
             stream.scrollTop = stream.scrollHeight;
 
-            currentSession.history.push({ role: "user", parts: [{ text: text }] });
+            currentSession.history.push({ role: "user", parts: [{ text }] });
             saveStateToStorage();
             renderHistorySidebar();
 
@@ -1909,19 +1290,15 @@ function loadSession(id) {
                     <img src="LEVIANICON.png" id="${aiAvatarId}" class="ai-avatar thinking" alt="L">
                     <div class="msg ai" id="${aiMsgId}"></div>
                 </div>`;
-
             stream.scrollTop = stream.scrollHeight;
 
             try {
                 const selectedModel = document.getElementById('modelSelect').value;
-                const workerUrl = `https://nova-tech-web.aroush-yt31.workers.dev/levian?model=${selectedModel}`;
-
-                const res = await fetch(workerUrl, {
+                const res = await fetch(`${WORKER_ORIGIN}/levian?model=${selectedModel}`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ contents: currentSession.history })
                 });
-
                 const data = await res.json();
                 let aiResponse = "";
                 let validPayload = false;
@@ -1932,7 +1309,7 @@ function loadSession(id) {
                 } else if (data.error) {
                     aiResponse = `API Error: ${data.error.message || JSON.stringify(data.error)}`;
                 } else {
-                    aiResponse = `Unknown API response format.`;
+                    aiResponse = "Unknown API response format.";
                 }
 
                 if (activeSessionId === requestSessionId) {
@@ -1944,12 +1321,8 @@ function loadSession(id) {
                 if (validPayload) {
                     currentSession.history.push({ role: "model", parts: [{ text: aiResponse }] });
                     saveStateToStorage();
-
-                    if (isFirstMessageInNewChat) {
-                        fetchAutoTitleInBackground(requestSessionId, text, aiResponse);
-                    }
+                    if (isFirstMessageInNewChat) fetchAutoTitleInBackground(requestSessionId, text, aiResponse);
                 }
-
             } catch (err) {
                 body.classList.remove('rgb-burst');
                 if (activeSessionId === requestSessionId) {
@@ -1959,123 +1332,39 @@ function loadSession(id) {
             }
         }
 
-        function openSettings() {
-            document.getElementById('settings-modal').classList.add('active');
-        }
-        function closeSettings() {
-            document.getElementById('settings-modal').classList.remove('active');
-        }
-        function closeSettingsOuter(e) {
-            if (e.target.id === 'settings-modal') closeSettings();
-        }
+        function openSettings() { document.getElementById('settings-modal').classList.add('active'); }
+        function closeSettings() { document.getElementById('settings-modal').classList.remove('active'); }
+        function closeSettingsOuter(e) { if (e.target.id === 'settings-modal') closeSettings(); }
 
         function selectTheme(themeName) {
             document.documentElement.setAttribute('data-theme', themeName);
             localStorage.setItem('levian_theme', themeName);
-
-            document.querySelectorAll('.theme-card-option').forEach(card => {
-                if (card.getAttribute('data-t') === themeName) {
-                    card.classList.add('active');
-                } else {
-                    card.classList.remove('active');
-                }
-            });
-
-            const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim();
+            document.querySelectorAll('.theme-card-option').forEach(card => card.classList.toggle('active', card.getAttribute('data-t') === themeName));
             const settingsImg = document.getElementById('settings-img');
-            if (settingsImg) {
-                if (themeName === 'light' || computedColor === '#111111') {
-                    settingsImg.src = 'settingsb.png';
-                } else {
-                    settingsImg.src = 'settingsw.png';
-                }
-            }
+            if (settingsImg) settingsImg.src = themeName === 'light' ? 'settingsb.png' : 'settingsw.png';
         }
 
-        function autoResize(el) {
-            el.style.height = 'auto';
-            el.style.height = (el.scrollHeight) + 'px';
-        }
-
-        function handleInput(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage(e);
-            }
-        }
-
+        function autoResize(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+        function handleInput(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(e); } }
         function focusInput(e) {
-            if (
-                e.target.tagName !== 'SELECT' &&
-                e.target.tagName !== 'BUTTON' &&
-                e.target.tagName !== 'A' &&
-                !e.target.closest('button') &&
-                !e.target.closest('.goo-version-picker')
-            ) {
-                input.focus();
-            }
+            if (!e.target.closest('button') && !e.target.closest('.goo-version-picker') && !e.target.closest('#voice-ui')) input.focus();
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
+        function escapeHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
         function normalizeCodeFormat(rawLang) {
             const clean = (rawLang || '').trim().toLowerCase();
-            const map = {
-                html: { label: 'HTML', ext: 'html' },
-                htm: { label: 'HTML', ext: 'html' },
-                css: { label: 'CSS', ext: 'css' },
-                scss: { label: 'SCSS', ext: 'scss' },
-                js: { label: 'JS', ext: 'js' },
-                javascript: { label: 'JS', ext: 'js' },
-                ts: { label: 'TS', ext: 'ts' },
-                typescript: { label: 'TS', ext: 'ts' },
-                py: { label: 'Python', ext: 'py' },
-                python: { label: 'Python', ext: 'py' },
-                json: { label: 'JSON', ext: 'json' },
-                sql: { label: 'SQL', ext: 'sql' },
-                sh: { label: 'Shell', ext: 'sh' },
-                bash: { label: 'Bash', ext: 'sh' },
-                c: { label: 'C', ext: 'c' },
-                cpp: { label: 'C++', ext: 'cpp' },
-                cs: { label: 'C#', ext: 'cs' },
-                java: { label: 'Java', ext: 'java' },
-                php: { label: 'PHP', ext: 'php' },
-                xml: { label: 'XML', ext: 'xml' },
-                md: { label: 'Markdown', ext: 'md' }
-            };
-            if (map[clean]) return map[clean];
-            if (clean) return { label: clean.toUpperCase(), ext: clean };
-            return { label: 'CODE', ext: 'txt' };
+            const map = { html: ['HTML', 'html'], js: ['JS', 'js'], javascript: ['JS', 'js'], py: ['Python', 'py'], python: ['Python', 'py'], json: ['JSON', 'json'], css: ['CSS', 'css'] };
+            if (map[clean]) return { label: map[clean][0], ext: map[clean][1] };
+            return clean ? { label: clean.toUpperCase(), ext: clean } : { label: 'CODE', ext: 'txt' };
         }
 
         function copyCodeBlock(blockId, btnEl) {
             const entry = codeBlockStore.get(blockId);
-            if (!entry || typeof entry.code !== 'string') return;
-            const labelSpan = btnEl.querySelector('.c2-label');
-            const finishFeedback = () => {
-                if (labelSpan) {
-                    const prev = labelSpan.textContent;
-                    labelSpan.textContent = 'Copied!';
-                    setTimeout(() => { labelSpan.textContent = prev; }, 1400);
-                }
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(entry.code).then(finishFeedback).catch(() => fallbackCopy(entry.code, finishFeedback));
-            } else {
-                fallbackCopy(entry.code, finishFeedback);
-            }
-        }
-
-        function fallbackCopy(code, cb) {
-            const ta = document.createElement('textarea');
-            ta.value = code;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            if (cb) cb();
+            if (!entry) return;
+            navigator.clipboard?.writeText(entry.code);
+            const label = btnEl.querySelector('.c2-label');
+            if (label) { label.textContent = 'Copied!'; setTimeout(() => { label.textContent = 'Copy'; }, 1400); }
         }
 
         function downloadCodeBlock(blockId) {
@@ -2101,7 +1390,7 @@ function loadSession(id) {
         function formatMarkdown(str) {
             const codeBlocks = [];
             const fenceRegex = /```([a-zA-Z0-9#+_-]*)[ \t]*\r?\n?([\s\S]*?)(?:```|$)/g;
-            const withPlaceholders = String(str).replace(fenceRegex, (match, lang, codeBody) => {
+            const withPlaceholders = String(str).replace(fenceRegex, (_, lang, codeBody) => {
                 const trimmedCode = codeBody.replace(/\r?\n$/, '');
                 const fmt = normalizeCodeFormat(lang);
                 const blockId = 'cb_' + (++codeBlockCounter);
@@ -2117,59 +1406,209 @@ function loadSession(id) {
                             </div>
                         </div>
                         <pre class="code-block-pre"><code>${escapeHtml(trimmedCode)}</code></pre>
-                    </div>
-                `);
+                    </div>`);
                 return `@@CODEBLOCK_${idx}@@`;
             });
-
-            let formatted = formatInlineText(withPlaceholders);
-            formatted = formatted.replace(/@@CODEBLOCK_(\d+)@@/g, (_, idx) => codeBlocks[Number(idx)] || '');
-            return formatted;
+            return formatInlineText(withPlaceholders).replace(/@@CODEBLOCK_(\d+)@@/g, (_, idx) => codeBlocks[Number(idx)] || '');
         }
 
-        function getAdaptiveTypewriterConfig(textLength) {
-            if (textLength <= 120) {
-                return { speed: 10, frameStep: 2 };
-            }
-            if (textLength <= 450) {
-                return { speed: 6, frameStep: 4 };
-            }
-            if (textLength <= 1400) {
-                return { speed: 4, frameStep: 9 };
-            }
-            return { speed: 3, frameStep: Math.min(28, Math.max(14, Math.ceil(textLength / 180))) };
+        function getAdaptiveTypewriterConfig(len) {
+            if (len <= 120) return { speed: 10, frameStep: 2 };
+            if (len <= 450) return { speed: 6, frameStep: 4 };
+            if (len <= 1400) return { speed: 4, frameStep: 9 };
+            return { speed: 3, frameStep: Math.min(28, Math.max(14, Math.ceil(len / 180))) };
         }
 
         function runFastTypewriter(targetElement, fullRawText, sessionIdCheck) {
             body.classList.remove('rgb-burst');
-
             let i = 0;
             targetElement.innerHTML = '<span class="text-payload"></span><span class="typing-cursor">|</span>';
             const payloadContainer = targetElement.querySelector('.text-payload');
             const cursorBlock = targetElement.querySelector('.typing-cursor');
-
             const { speed, frameStep } = getAdaptiveTypewriterConfig(fullRawText.length);
 
             const printClock = setInterval(() => {
-                if (activeSessionId !== sessionIdCheck) {
-                    clearInterval(printClock);
-                    return;
-                }
-
+                if (activeSessionId !== sessionIdCheck) { clearInterval(printClock); return; }
                 i += frameStep;
-                const slice = fullRawText.slice(0, i);
-                payloadContainer.innerHTML = formatMarkdown(slice);
-
-                const userDistanceFromBottom = stream.scrollHeight - stream.scrollTop - stream.clientHeight;
-                if (userDistanceFromBottom < 280) {
-                    stream.scrollTop = stream.scrollHeight;
-                }
-
+                payloadContainer.innerHTML = formatMarkdown(fullRawText.slice(0, i));
+                if (stream.scrollHeight - stream.scrollTop - stream.clientHeight < 280) stream.scrollTop = stream.scrollHeight;
                 if (i >= fullRawText.length) {
                     clearInterval(printClock);
                     if (cursorBlock) cursorBlock.remove();
+                    const footer = document.createElement('div');
+                    footer.innerHTML = createTtsButton(fullRawText);
+                    targetElement.appendChild(footer);
                 }
             }, speed);
+        }
+
+        // --- VOICE RECORDING & RGB PILL-CUTOUT WAVEFORM ---
+        let voiceStream = null;
+        let voiceRecorder = null;
+        let voiceChunks = [];
+        let voiceAudioCtx = null;
+        let voiceAnalyser = null;
+        let voiceDataArray = null;
+        let voiceRafId = null;
+        let voiceShouldSend = false;
+        let voicePills = [];
+        let lastSpawnTime = 0;
+        let spotAngle = 0;
+        let spotHue1 = 0;
+        let spotHue2 = 165;
+
+        async function startVoiceRecording(e) {
+            if (e) e.stopPropagation();
+            if (!navigator.mediaDevices?.getUserMedia) return alert("Microphone recording is not supported in this browser.");
+            try {
+                voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            } catch (err) {
+                return alert("Microphone permission was denied.");
+            }
+
+            document.getElementById('input-container').classList.add('recording-mode');
+            voiceChunks = [];
+            voiceShouldSend = false;
+            voicePills = [];
+            lastSpawnTime = 0;
+
+            voiceRecorder = new MediaRecorder(voiceStream);
+            voiceRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) voiceChunks.push(ev.data); };
+            voiceRecorder.onstop = async () => {
+                const shouldSend = voiceShouldSend;
+                const mime = voiceRecorder?.mimeType || "audio/webm";
+                const blob = new Blob(voiceChunks, { type: mime });
+                cleanupVoiceResources();
+                if (shouldSend && blob.size > 0) await transcribeAndSendVoice(blob);
+            };
+            voiceRecorder.start();
+
+            voiceAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const source = voiceAudioCtx.createMediaStreamSource(voiceStream);
+            voiceAnalyser = voiceAudioCtx.createAnalyser();
+            voiceAnalyser.fftSize = 256;
+            voiceAnalyser.smoothingTimeConstant = 0.72;
+            source.connect(voiceAnalyser);
+            voiceDataArray = new Uint8Array(voiceAnalyser.frequencyBinCount);
+
+            renderVoiceWaveform(performance.now());
+        }
+
+        function stopVoiceRecording(shouldSend, e) {
+            if (e) e.stopPropagation();
+            voiceShouldSend = shouldSend;
+            document.getElementById('input-container').classList.remove('recording-mode');
+            if (voiceRecorder && voiceRecorder.state !== 'inactive') voiceRecorder.stop();
+            else cleanupVoiceResources();
+        }
+
+        function cleanupVoiceResources() {
+            if (voiceRafId) { cancelAnimationFrame(voiceRafId); voiceRafId = null; }
+            if (voiceStream) { voiceStream.getTracks().forEach(t => t.stop()); voiceStream = null; }
+            if (voiceAudioCtx) { voiceAudioCtx.close().catch(() => {}); voiceAudioCtx = null; }
+            voiceAnalyser = null; voiceDataArray = null; voiceRecorder = null;
+        }
+
+        async function transcribeAndSendVoice(audioBlob) {
+            const prevPlaceholder = input.placeholder;
+            input.placeholder = "Transcribing...";
+            try {
+                const fd = new FormData();
+                fd.append("audio", audioBlob, "voice.webm");
+                const res = await fetch(STT_WORKER_URL, { method: "POST", body: fd });
+                const data = await res.json();
+                if (data?.text?.trim()) {
+                    input.value = data.text.trim();
+                    autoResize(input);
+                    sendMessage();
+                }
+            } catch (err) {
+                console.warn("STT request failed:", err);
+            } finally {
+                input.placeholder = prevPlaceholder;
+            }
+        }
+
+        function renderVoiceWaveform(now) {
+            const canvas = document.getElementById('voiceCanvas');
+            if (!canvas || !voiceAnalyser) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            const w = Math.max(1, Math.floor(rect.width));
+            const h = Math.max(1, Math.floor(rect.height));
+            if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+            }
+
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+
+            voiceAnalyser.getByteFrequencyData(voiceDataArray);
+            let sum = 0;
+            for (let i = 0; i < voiceDataArray.length; i++) sum += voiceDataArray[i];
+            const normVol = Math.min(1, Math.pow((sum / voiceDataArray.length) / 75, 0.85));
+
+            const pillW = 6;
+            if (now - lastSpawnTime > 85) {
+                voicePills.push({ x: w + 4, h: Math.max(8, normVol * (h - 6)) });
+                lastSpawnTime = now;
+            }
+
+            for (let i = voicePills.length - 1; i >= 0; i--) {
+                voicePills[i].x -= 1.6;
+                if (voicePills[i].x + pillW < -2) voicePills.splice(i, 1);
+            }
+
+            spotAngle += 0.025;
+            spotHue1 = (spotHue1 + 1.1) % 360;
+            spotHue2 = (spotHue2 + 1.75) % 360;
+
+            const s1x = w * 0.5 + Math.cos(spotAngle) * (w * 0.42);
+            const s1y = h * 0.5 + Math.sin(spotAngle) * (h * 0.65);
+            const s2x = w * 0.5 + Math.cos(spotAngle + Math.PI) * (w * 0.42);
+            const s2y = h * 0.5 + Math.sin(spotAngle + Math.PI) * (h * 0.65);
+
+            ctx.save();
+            ctx.beginPath();
+            for (const p of voicePills) {
+                const py = (h - p.h) / 2;
+                const r = pillW / 2;
+                ctx.moveTo(p.x + r, py);
+                ctx.lineTo(p.x + pillW - r, py);
+                ctx.quadraticCurveTo(p.x + pillW, py, p.x + pillW, py + r);
+                ctx.lineTo(p.x + pillW, py + p.h - r);
+                ctx.quadraticCurveTo(p.x + pillW, py + p.h, p.x + pillW - r, py + p.h);
+                ctx.lineTo(p.x + r, py + p.h);
+                ctx.quadraticCurveTo(p.x, py + p.h, p.x, py + p.h - r);
+                ctx.lineTo(p.x, py + r);
+                ctx.quadraticCurveTo(p.x, py, p.x + r, py);
+                ctx.closePath();
+            }
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+
+            ctx.globalCompositeOperation = "source-in";
+            const g1 = ctx.createRadialGradient(s1x, s1y, 4, s1x, s1y, w * 0.65);
+            g1.addColorStop(0, `hsla(${spotHue1}, 100%, 62%, 1)`);
+            g1.addColorStop(0.55, `hsla(${(spotHue1 + 60) % 360}, 95%, 55%, 0.85)`);
+            g1.addColorStop(1, `hsla(${(spotHue1 + 120) % 360}, 90%, 45%, 0.2)`);
+            ctx.fillStyle = g1;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.globalCompositeOperation = "source-atop";
+            const g2 = ctx.createRadialGradient(s2x, s2y, 4, s2x, s2y, w * 0.65);
+            g2.addColorStop(0, `hsla(${spotHue2}, 100%, 62%, 0.95)`);
+            g2.addColorStop(0.55, `hsla(${(spotHue2 + 75) % 360}, 95%, 55%, 0.7)`);
+            g2.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = g2;
+            ctx.fillRect(0, 0, w, h);
+            ctx.restore();
+
+            voiceRafId = requestAnimationFrame(renderVoiceWaveform);
         }
 
         init();
